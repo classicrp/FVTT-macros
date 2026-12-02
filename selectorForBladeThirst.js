@@ -1,6 +1,6 @@
 const _VERSION = '1.3.3';
 const _HEAD = `Macro.selectorForBladeThirst(${_VERSION})`;
-const _SHOW = true;
+const _DEBUG = true;
 const _VERBOSE = true;
 if (_VERBOSE) console.log(_HEAD);
 
@@ -45,7 +45,7 @@ if (_VERBOSE) console.log(_HEAD);
 		});
 
 	if (_VERBOSE) console.log('weaps:', weaps);
-	if (_SHOW) debugger;
+	if (_DEBUG) debugger;
 	let fWeap = Array();
 	for (const w of weaps) {
 		let o = createWeaponObject();
@@ -78,7 +78,7 @@ if (_VERBOSE) console.log(_HEAD);
 	}
 	if (_VERBOSE) console.log("Weapon Select Array:", fWeap);
 
-	if (_SHOW) debugger
+	if (_DEBUG) debugger
 	//	BUFF DATA
 	const buffs = deepClone(actor._itemTypes.buff
 		.filter(b => (b.system.tags.includes('bladethirst') && b.system.level <= maxcost)))
@@ -106,7 +106,7 @@ if (_VERBOSE) console.log(_HEAD);
 
 	if (_VERBOSE) console.log("Buff Select Array:", fBuff);
 	wBuff = await deepClone(fBuff);
-	if (_SHOW) debugger
+	if (_DEBUG) debugger
 
 	//	HTML BUILDING
 	let dHtml = "";
@@ -205,7 +205,7 @@ if (_VERBOSE) console.log(_HEAD);
 		const pauseTime = 750;
 		await new Promise(r => setTimeout(r, pauseTime));
 	}
-	if (_SHOW) debugger
+	if (_DEBUG) debugger
 
 	await weapon.push(response.weaponSelect);
 	//await item.setItemDictionaryFlag('weapon', response.weaponSelect);
@@ -230,7 +230,7 @@ if (_VERBOSE) console.log(_HEAD);
 return
 
 function clearDictionary() {
-	if (_SHOW) debugger
+	if (_DEBUG) debugger
 	let dict = Object.keys(foundry.utils.getProperty(item, "system.flags.dictionary"));
 	for (let d of dict) {
 		if (d === "maxBonus") continue;
@@ -242,12 +242,12 @@ function clearDictionary() {
 }
 
 function onRender(_event, app){
-	if (_SHOW) debugger
+	if (_DEBUG) debugger
 	if (typeof item === 'undefined') return;
 	const html = app.element;
 	const multi = html.querySelector("multi-select[name=buffSelect]")
 	multi.addEventListener("change", () => {
-		if (_SHOW) debugger
+		if (_DEBUG) debugger
 		const values = multi.value;
 		const cost = values.reduce((acc,e)=> fBuff.find(i=> e.includes(i.id)).cost + acc, 0);
 		const newMax = maxcost - cost;
@@ -259,7 +259,7 @@ function onRender(_event, app){
 	});
 	const single = html.querySelector("select[name=weaponSelect]")
 	single.addEventListener("change", () => {
-		if (_SHOW) debugger
+		if (_DEBUG) debugger
 		// now the sneaky bit.  change contents of multi-select from a change in the single-select.
 		const sValue = single.value;
 		const sType = fWeap.find(i=> i.id === sValue).type;	
