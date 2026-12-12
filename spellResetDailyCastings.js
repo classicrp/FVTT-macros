@@ -26,7 +26,7 @@
 	==========================================================================
 */
 
-	const curVer = "v0.3.4";
+	const curVer = "v0.3.5";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -163,7 +163,7 @@
 */		
 
 		let detect = ""
-		let mscripts = Object.values(s.scriptCalls);
+		let mscripts = s.scriptCalls.contents;
 debugger
 		if (foundry.utils.isEmpty(mscripts)) {
 		//	we have no collection present
