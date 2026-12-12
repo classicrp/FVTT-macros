@@ -26,7 +26,7 @@
 	==========================================================================
 */
 
-	const curVer = "v0.3.3";
+	const curVer = "v0.3.4";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -102,7 +102,6 @@
 */
 /* ---- Grab each spell in the spellbook ----------------------------------------------	*/
 		// s = s.toObject();
-debugger
 		spells = true;
 		let mitem = actor.items.get(s._id);
 		if (level !== s.system.level) {
@@ -164,8 +163,8 @@ debugger
 */		
 
 		let detect = ""
-		let mscripts = s.system.scriptCalls;
-
+		let mscripts = Object.value(s.scriptCalls);
+debugger
 		if (foundry.utils.isEmpty(mscripts)) {
 		//	we have no collection present
 //debugger
