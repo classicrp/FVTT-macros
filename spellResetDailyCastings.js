@@ -26,7 +26,7 @@
 	==========================================================================
 */
 
-	const curVer = "v0.3.1";
+	const curVer = "v0.3.3";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -189,7 +189,7 @@ debugger
 				console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] fixed ${detect} macro(s).` );
 			} 
 			fOne = hasDuplicate( mscripts, m1n );
-			if (fOne) {
+			if (fOne > 1) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
 				if (removeDuplicate( mscripts, m1n )) {
@@ -198,7 +198,7 @@ debugger
 				}
 			}
 			fTwo = hasDuplicate( mscripts, m2n );				
-			if (fTwo) {
+			if (fTwo > 1) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
 				if (removeDuplicate( mscripts, m2n )) {
@@ -206,7 +206,9 @@ debugger
 					console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.` );
 				}
 			}
-			await pf1.components.ItemScriptCall.create(createScriptCallData(), { parent: mitem })
+			if (!fOne && !fTwo) {
+				await pf1.components.ItemScriptCall.create(createScriptCallData(), { parent: mitem });
+			}
 //			if (!hasMatch( mscripts, m1n )) {
 //			//	first macro missing
 //				detect = "nothing";
@@ -320,8 +322,7 @@ debugger
 
 	function hasDuplicate(a, t) {
 		const cDuplicates = a.filter(s => (s.value === t));
-		const result = (cDuplicates.length > 1);
-		return result;
+		return cDuplicates.length;
 	}
 	
 	function removeDuplicate(a, t) {
