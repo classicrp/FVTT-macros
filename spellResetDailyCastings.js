@@ -163,7 +163,7 @@
 */		
 
 		let detect = ""
-		let mscripts = Object.value(s.scriptCalls);
+		let mscripts = Object.values(s.scriptCalls);
 debugger
 		if (foundry.utils.isEmpty(mscripts)) {
 		//	we have no collection present
