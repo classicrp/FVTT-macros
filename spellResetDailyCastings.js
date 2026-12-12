@@ -2,7 +2,7 @@
 	==========================================================================
 	Macro Title: Spell Reset Daily Castings Macro for Foundry VTT PF1e
 	Author: classicrp, @raydenx (https://github.com/classicrp)
-	Last updated 2026-06-28
+	Last updated 2026-12-12
 	License: MIT License
 	
 	Description:
@@ -26,10 +26,12 @@
 	==========================================================================
 */
 
-	const curVer = "v0.3.0";
+	const curVer = "v0.3.1";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
+	const useAction = "Compendium.crp-contents.crp-macros.Macro.VgwfQ1Hk2rC4NOXB";
+	const updateCastings = "Compendium.crp-contents.crp-macros.Macro.A1aJCl2GXOksQe8J";
 	const _deleteScriptCalls = "Compendium.crp-contents.crp-macros.Macro.WzUVhGzEHPyY67kY";
 	//"WzUVhGzEHPyY67kY";
 //	=========================================================
@@ -82,8 +84,8 @@
 	}
 
 	let fZero = false, fOne = false, fTwo = false;
-	const m1n = "useAction";
-	const m2n = "updateCastings";
+	const m1n = useAction;
+	const m2n = updateCastings;
 	const lm = await fromUuid(_deleteScriptCalls);
 	//game.macros.get(_deleteScriptCalls);
 
@@ -317,7 +319,7 @@ debugger
 	}
 
 	function hasDuplicate(a, t) {
-		const cDuplicates = a.filter(s => (s.name === t));
+		const cDuplicates = a.filter(s => (s.value === t));
 		const result = (cDuplicates.length > 1);
 		return result;
 	}
@@ -332,13 +334,13 @@ debugger
 	}
 
 	function numDuplicates(a, t) {
-		const cDuplicates = a.filter(s => (s.name === t));
+		const cDuplicates = a.filter(s => (s.value === t));
 		const result = (cDuplicates.length - 1);
 		return result;
 	}
 	
 	function hasMatch(a, t) {
-		const cMatch = a.filter(s => (s.name === t));
+		const cMatch = a.filter(s => (s.value === t));
 		const result = (cMatch.length === 1);
 		return result;
 	}
@@ -363,7 +365,7 @@ function createScriptCallData() {
 			img: "modules/game-icons-net-font/svg/movement-sensor.svg",
 			name: "useAction",
 			type: "macro",
-			value: "Compendium.crp-contents.crp-macros.Macro.VgwfQ1Hk2rC4NOXB",
+			value: useAction,	// "Compendium.crp-contents.crp-macros.Macro.VgwfQ1Hk2rC4NOXB",
 			_id: foundry.utils.randomID(8)
 		},
 		{
@@ -372,7 +374,7 @@ function createScriptCallData() {
 			img: "icons/magic/life/crosses-trio-red.webp", 
 			name: "updateCastings", 
 			type: "macro", 
-			value: "Compendium.crp-contents.crp-macros.Macro.A1aJCl2GXOksQe8J", 
+			value: updateCastings,	// "Compendium.crp-contents.crp-macros.Macro.A1aJCl2GXOksQe8J", 
 			_id: foundry.utils.randomID(8)
 		}
 	];
