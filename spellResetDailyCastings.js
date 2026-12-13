@@ -184,7 +184,7 @@ debugger
 			if (fOne > 1) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
-				dupes = await removeDuplicate(mscripts, m1n));
+				dupes = await removeDuplicate(mscripts, m1n);
 				if (dupes) {
 				//	repairArray( mscripts );
 					console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.` );
@@ -194,7 +194,7 @@ debugger
 			if (fTwo > 1) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
-				dupes = await removeDuplicate(mscripts, m2n));
+				dupes = await removeDuplicate(mscripts, m2n);
 				if (dupes) {
 					repairArray( mscripts );
 					console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.` );
