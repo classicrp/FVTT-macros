@@ -1,45 +1,36 @@
-/*
-	==========================================================================
-	Macro Title: Spell Reset Daily Castings Macro for Foundry VTT PF1e
-	Author: classicrp, @raydenx (https://github.com/classicrp)
-	Last updated 2026-12-12
-	License: MIT License
-	
-	Description:
-	Allows the GM or Player to reset the 'castings' flag on each spell back
-	to zero for the day.  Meant to be used with Spell Points for "primary"
-	spells.  Will also reset the amount of Spell Points the actor has back
-	to its maximum value (since the existing "Rest" option does not cover
-	the optional "Spell Points" rules).
-	
-	Usage: Run the macro from the character's spell casting class feature
-	(i.e. Wizard Spells) by executing the "Reset" option.
-	Foundry Version: v12+ / v13.351
-	
-	Dictionary: Source Feature must have "spellbook" defined as one of;
-				{"primary" , "secondary", "tertiary", "spelllike"}
-  	<actor> is passed in directly from the activating feature. Required in
-    order to set the dictionary value on said item.
-	Returns: null
-	NOTE: don't reference dictionary .value itself as it gets stored as Object
-			instead of Number.
-	==========================================================================
+/**
+*	Description:  Allows the GM or Player to reset the 'castings' flag on each 
+*		spell back to zero for the day.  Meant to be used with Spell Points for
+*		"primary" spells. Will also reset the amount of Spell Points the actor 
+*		has back to its maximum value (since the existing "Rest" option does 
+*		not cover the optional "Spell Points" rules).
+*	Usage:  Run the macro from the character's spell casting class feature 
+*		(i.e. Wizard Spells) by executing the "Reset" option.
+*	Dictionary:  Source Feature must have "spellbook" defined as one of
+*		{"primary" , "secondary", "tertiary", "spelllike"}
+*	Licence:  MIT License		
+*	Compatibility:  Foundry Version: v12+ / v13.351
+*	==========================================================================
+*	@name  	Spell Reset Daily Castings Macro for Foundry VTT PF1e
+*	@author	classicrp, @raydenx (https://github.com/classicrp)
+*	@date 	2026-12-13
+* 	@param  {object}	`this.actor` is passed in directly from the activating 
+*						feature. Required in order to set the dictionary value 
+*						on said item.
+*	@return	null
+*	@note  	don't reference dictionary `.value` itself as it gets stored as 
+*			Object instead of Number.
+*	==========================================================================
 */
-
-	const curVer = "v0.3.5";
+	const curVer = "v0.3.6";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
 	const useAction = "Compendium.crp-contents.crp-macros.Macro.VgwfQ1Hk2rC4NOXB";
 	const updateCastings = "Compendium.crp-contents.crp-macros.Macro.A1aJCl2GXOksQe8J";
 	const _deleteScriptCalls = "Compendium.crp-contents.crp-macros.Macro.WzUVhGzEHPyY67kY";
-	//"WzUVhGzEHPyY67kY";
 //	=========================================================
-//debugger
-    if (action.tag !== "reset") {
-        //  not this macro
-        return;
-    }
+    if (action.tag !== "reset") return;
 
 	let attr = "system.flags.dictionary.castings";
 	let level = -1;
@@ -52,13 +43,12 @@
 	//	grab all spellbook spells on actor
 	let spells = await actor._itemTypes.spell;
 	//	filter spells to only include the requested spellbook, sort be level
-	let mspells = await spells.filter(s => ( s.system.spellbook === spBook ))
+	let mspells = await spells
+		.filter(s => ( s.system.spellbook === spBook ))
 		.sort(function(a, b){
 			let x = a.system.level;
 			let y = b.system.level;
-			if (x < y) {return -1;}
-			if (x > y) {return 1;}
-			return 0;
+			return (x < y) ? -1 : (x > y) ? 1 : 0;
 		});
 
 	let spBookSrc = await actor.system.attributes.spells.spellbooks[spBook].spellPoints.maxFormula;	
@@ -83,7 +73,7 @@
 		cost: ""
 	}
 
-	let fZero = false, fOne = false, fTwo = false;
+	let fZero = Boolean(), fOne = Number(), fTwo = Number();
 	const m1n = useAction;
 	const m2n = updateCastings;
 	const lm = await fromUuid(_deleteScriptCalls);
