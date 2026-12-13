@@ -4,25 +4,27 @@
 *		"primary" spells. Will also reset the amount of Spell Points the actor 
 *		has back to its maximum value (since the existing "Rest" option does 
 *		not cover the optional "Spell Points" rules).
+*	
 *	Usage:  Run the macro from the character's spell casting class feature 
 *		(i.e. Wizard Spells) by executing the "Reset" option.
-*	Dictionary:  Source Feature must have "spellbook" defined as one of
-*		{"primary" , "secondary", "tertiary", "spelllike"}
+*	
+*	Dictionary:  Source Feature must have a dictionary entry for "spellbook" 
+*		defined as one of ["primary" , "secondary", "tertiary", "spelllike"]
+*	
 *	Licence:  MIT License		
-*	Compatibility:  Foundry Version: v12+ / v13.351
-*	==========================================================================
+*
+*	Compatibility:  Foundry Version: v12+ / v13.351; Pathfinder 1e v11.11
+*	
 *	@name  	Spell Reset Daily Castings Macro for Foundry VTT PF1e
 *	@author	classicrp, @raydenx (https://github.com/classicrp)
 *	@date 	2026-12-13
+*	@note  	don't reference dictionary `.value` itself as it gets stored as Object instead of Number.
 * 	@param  {object}	`this.actor` is passed in directly from the activating 
 *						feature. Required in order to set the dictionary value 
 *						on said item.
 *	@return	null
-*	@note  	don't reference dictionary `.value` itself as it gets stored as 
-*			Object instead of Number.
-*	==========================================================================
 */
-	const curVer = "v0.3.6";
+	const curVer = "v0.3.7";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -153,7 +155,7 @@
 */		
 
 		let detect = ""
-		let mscripts = s.scriptCalls.contents;
+		let mscripts = s.scriptCalls;
 debugger
 		if (foundry.utils.isEmpty(mscripts)) {
 		//	we have no collection present
@@ -253,11 +255,11 @@ debugger
 /* ---- Helper functions --------------------------------------------------------------	*/
 
 	function hasMalformed(a) {
-		let result = false;
-		for (i = 0; i < a.length; i++) {
-			if (typeof a[i] === "undefined") {
+		let result = Boolean();
+		for (i = 0; i < a.contents.length; i++) {
+			if (typeof a.contents[i] === "undefined") {
 				result = true;
-			} else if (a[i].value === "") {
+			} else if (a.contents[i].value === "") {
 				result = true;
 			}
 		};
@@ -310,14 +312,14 @@ debugger
 	}
 
 	function hasDuplicate(a, t) {
-		const cDuplicates = a.filter(s => (s.value === t));
+		const cDuplicates = a.contents.filter(s => (s.value === t));
 		return cDuplicates.length;
 	}
 	
 	function removeDuplicate(a, t) {
 		let result = false;
 		for (i = 0; i < numDuplicates(a, t); i++) {
-			delete a[i];
+			a.delete(a.get(a.contents[i].id));
 			result = true;
 		};
 		return result;
