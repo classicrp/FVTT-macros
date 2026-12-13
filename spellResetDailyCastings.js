@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.7";
+	const curVer = "v0.3.8";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -169,6 +169,7 @@ debugger
 			}
 
 		} else {
+			let dupes = Boolean();
 			fZero = hasMalformed( mscripts );
 			if (fZero) {
 			//	remove the malformed macros
@@ -183,8 +184,9 @@ debugger
 			if (fOne > 1) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
-				if (removeDuplicate( mscripts, m1n )) {
-					repairArray( mscripts );
+				dupes = await removeDuplicate(mscripts, m1n));
+				if (dupes) {
+				//	repairArray( mscripts );
 					console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.` );
 				}
 			}
@@ -192,7 +194,8 @@ debugger
 			if (fTwo > 1) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
-				if (removeDuplicate( mscripts, m2n )) {
+				dupes = await removeDuplicate(mscripts, m2n));
+				if (dupes) {
 					repairArray( mscripts );
 					console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.` );
 				}
@@ -326,13 +329,13 @@ debugger
 	}
 
 	function numDuplicates(a, t) {
-		const cDuplicates = a.filter(s => (s.value === t));
+		const cDuplicates = a.contents.filter(s => (s.value === t));
 		const result = (cDuplicates.length - 1);
 		return result;
 	}
 	
 	function hasMatch(a, t) {
-		const cMatch = a.filter(s => (s.value === t));
+		const cMatch = a.contents.filter(s => (s.value === t));
 		const result = (cMatch.length === 1);
 		return result;
 	}
