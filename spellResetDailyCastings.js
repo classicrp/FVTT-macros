@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.8";
+	const curVer = "v0.3.9";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -316,14 +316,18 @@ debugger
 
 	function hasDuplicate(a, t) {
 		const cDuplicates = a.contents.filter(s => (s.value === t));
-		return cDuplicates.length;
+		return cDuplicates.length - 1;
 	}
 	
 	function removeDuplicate(a, t) {
 		let result = false;
-		for (i = 0; i < numDuplicates(a, t); i++) {
-			a.delete(a.get(a.contents[i].id));
-			result = true;
+		let keys = Array.from(a.keys());
+		for (let key of keys) {
+			let cont = a.get(key)?.contents;
+			if (cont.value === t) {
+				a.delete(key);
+				result = true;
+			}
 		};
 		return result;
 	}
