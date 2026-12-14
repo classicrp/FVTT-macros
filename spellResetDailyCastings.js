@@ -9,7 +9,7 @@
 *		(i.e. Wizard Spells) by executing the "Reset" option.
 *	
 *	Dictionary:  Source Feature must have a dictionary entry for "spellbook" 
-*		defined as one of ["primary" , "secondary", "tertiary", "spelllike"]
+*		with a value from ["primary" , "secondary", "tertiary", "spelllike"]
 *	
 *	Licence:  MIT License		
 *
