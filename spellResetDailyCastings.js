@@ -375,7 +375,6 @@ debugger
 *	Object definitions for 'useAction' and 'updateCastings' macros
 */
 function createScriptCallData() {
-	/* 
 	const result = [
 		{
 			category: "use",
