@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.16";
+	const curVer = "v0.4.0";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -89,19 +89,7 @@
 
 	let fZero = Boolean(), fOne = Number(-1), fTwo = Number(-1);
 	const lm = await fromUuid(_deleteScriptCalls);
-	//game.macros.get(_deleteScriptCalls);
-
-//debugger;
-//	code to update a meter.					
-/*	let dot = "", char = "#";
-	let j = 0, numSpells = mspells.length;
-*/		
 	for (const s of mspells) {
-/*		let percentage = Math.floor((j + 1) / numSpells) * 100;
-		dot = `( ${char.repeat(percentage)} )`;   
-		ui.notifications.info(`Please wait while updating ${actor.name}'s spellbook<br/>${dot}!`);
-		j++;
-*/
 /* ---- Grab each spell in the spellbook ----------------------------------------------	*/
 		// s = s.toObject();
 		spells = true;
@@ -109,15 +97,14 @@
 		if (level !== s.system.level) {
 			level = s.system.level;
 		}
-//		if (level !== 2) continue;
 		console.warn("Now working on Level:", level, s.name);
 
 /* ---- See if the 'spellPoints' object is present ------------------------------------	*/
 		//	see if spell points are correctly set on spell
 		if (foundry.utils.isEmpty(s.system.spellPoints)) {
-			//	they are not, add them to the spell
+		//	they are not, add them to the spell
 			if (!foundry.utils.isEmpty(s.spellPoints)) {
-				//	another failed iteration that needed cleaning
+			//	another failed iteration that needed cleaning
 				delete s.spellPoints;
 			}
 			s.system.spellPoints = spellPoints;
@@ -127,7 +114,7 @@
 
 /* ---- See that any manual entry for 'spellPoint' cost is removed --------------------	*/			
 		if ((s.system.spellPoints.cost !== "") && (!foundry.utils.isEmpty(s.system.spellPoints.cost))) {
-			//  an older copy of the spell, update to use default SP costs
+		//  an older copy of the spell, update to use default SP costs
 			s.system.spellPoints.cost = "";
 			mitem.update({ ["system.spellPoints.cost"]: "" });
 			console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] changed spell cost to default.`);
@@ -155,21 +142,11 @@
 				2.	Having multiple copies of the same macro.  Need to remove one and 
 					again iteration should be called again.
 */
-/*
-		if (typeof s.scriptCalls !== "undefined") {
-		//	another legacy Issue 
-			delete s.scriptCalls;
-			mitem.update({ ["scriptCalls"]: null });
-			console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] cleaned up leftovers.` );
-		}
-*/		
-
 		let detect = ""
-		let mscripts = s.scriptCalls;
+		let mscripts = s.scriptCalls, sscripts = s.system.scriptCalls;
 debugger
 		if (mscripts && !mscripts.contents.length) {
 		//	we have no collection present
-//debugger
 		/*	CREATE <scriptCalls> in <buff> ------------------------------------- */
 			try {
 				await pf1.components.ItemScriptCall.create(createScriptCallData(), { parent: mitem })
@@ -184,33 +161,27 @@ debugger
 			if (fZero) {
 			//	remove the malformed macros
 				detect = "malformed";
-				while ( hasMalformed( mscripts )) {
-					fixMalformed( mscripts, s.scriptCalls );
-					repairArray( mscripts );
+				while (hasMalformed(mscripts)) {
+					fixMalformed(mscripts, s.scriptCalls);
+					repairArray(mscripts);
 				}
 				console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] fixed ${detect} macro(s).` );
 			} 
-			fOne = hasDuplicate(mscripts, m1n);
+			fOne = hasDuplicate(s, m1n);
 			while (fOne > 0) {
 			//	remove the duplicate macro at current "index", restart the search
-//				detect = "duplicate";
-				dupes = await removeDuplicate(mscripts, m1n);
+				dupes = await removeDuplicate(s, m1n);
 				if (dupes) {
-//					repairArray( mscripts );
 					fOne--;
-//					chkDupes = true;
 					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed duplicate "Use" macro.`);
 				}
 			}
-			fTwo = hasDuplicate(mscripts, m2n);				
+			fTwo = hasDuplicate(s, m2n);				
 			while (fTwo > 0) {
 			//	remove the duplicate macro at current "index", restart the search
-//				detect = "duplicate";
-				dupes = await removeDuplicate(mscripts, m2n);
+				dupes = await removeDuplicate(s, m2n);
 				if (dupes) {
-//					repairArray( mscripts );
 					fTwo--;
-//					chkDupes = true;
 					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed duplicate "postUse" macro.`);
 				}
 			}
@@ -218,47 +189,13 @@ debugger
 			//	Neither macro are detected	
 				await pf1.components.ItemScriptCall.create(createScriptCallData(), { parent: mitem });
 			}
-//			if (!hasMatch( mscripts, m1n )) {
-//			//	first macro missing
-//				detect = "nothing";
-//				fOne = true;
-//				myObj1._id = foundry.utils.randomID(8);
-//				await mitem.scriptCalls.set(myObj1._id, myObj1);
-//				console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] added macro 'useAction'.` );
-//				
-//			}
-//			
-//			if (!hasMatch( mscripts, m2n )) {
-//			//	second macro missing
-//				detect = "nothing";
-//				fTwo = true;
-//				myObj2._id = foundry.utils.randomID(8);
-//				await mitem.scriptCalls.set(myObj2._id, myObj2);
-//				console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] added macro 'updateCastings'.` );
-//			}
-//			*/
 		} 
-		// if (fZero || fOne || fTwo) {
-		//	update whole .scriptCalls
-//		mitem.update({ ["system.scriptCalls"]: mscripts });
-//		console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] updated.` );
-		// }	
-		detect = "";
 		//	reset the variables for macro checking
+		detect = "";
 		fZero = false;
 		fOne = false;
 		fTwo = false;
-//debugger;
 	}
-
-/* ---- Catch up on made Promises -----------------------------------------------------
-	promiseStack.forEach( async p => {
-		await p;
-	});
-	promiseStack = null;
-*/
-	
-//debugger;
 
 /* ---- Update the Feature and spellbook spellPoints value to max ---------------------	*/
 	attr = `system.attributes.spells.spellbooks.${spBook}.spellPoints.value`;
@@ -329,21 +266,30 @@ debugger
 		return (t === "");
 	}
 
-	function hasDuplicate(a, t) {
-		const cDuplicates = a.contents.filter(s => (s.value === t));
+	function hasDuplicate(s, t) {
+		const cDuplicates = s.system.scriptCalls
+			.filter(s => (s.value === t));
 		return cDuplicates.length - 1;
 	}
 	
-	function removeDuplicate(a, t) {
+	function removeDuplicate(s, t) {
 		let result = Boolean();
-		let keys = Array.from(a.keys());
+		let keys = Array.from(s.scriptCalls.keys());
 		for (let key of keys) {
-			if (a.get(key).value === t) {
-				a.delete(key);
-				result = true;
-				break;
+			if (s.scriptCalls.get(key).value === t) {
+				s.scriptCalls.delete(key);
+				for (let scr of s.system.scriptCalls) {
+					if (scr._id === key) {
+						delete scr;
+						s.system.scriptCalls.sort();
+						s.system.scriptCalls.pop();
+						result = true;
+						break;
+					}
+				}
 			}
-		};
+			if (result) break;
+		}
 		return result;
 	}
 
