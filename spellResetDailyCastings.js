@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.15";
+	const curVer = "v0.3.16";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -33,16 +33,16 @@
 		ui.notifications.error(msg);
 		return;
 	}
-	//	don't hard-code uuid in case pack changes
+	//	don't hard-code uuid in case of pack changes
 	const m1n = game.packs.get("crp-contents.crp-macros").index.contents
 		.filter(f=> f.name === "useAction")
 		.at(0).uuid;
 	const m2n = game.packs.get("crp-contents.crp-macros").index.contents
 		.filter(f=> f.name === "updateCastings")
 		.at(0).uuid;
-	const _deleteScriptCalls = game.packs.get("crp-contents.crp-macros").index.contents
-		.filter(f=> f.name === "_deleteScriptCalls")
-		.at(0).uuid;
+//	const _deleteScriptCalls = game.packs.get("crp-contents.crp-macros").index.contents
+//		.filter(f=> f.name === "_deleteScriptCalls")
+//		.at(0).uuid;
 //	=========================================================
     if (action.tag !== "reset") return;
 
