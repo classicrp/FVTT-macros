@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.10";
+	const curVer = "v0.3.11";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -192,25 +192,26 @@ debugger
 				}
 				console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] fixed ${detect} macro(s).` );
 			} 
-			fOne = hasDuplicate( mscripts, m1n );
+			fOne = hasDuplicate(mscripts, m1n);
 			while (fOne > 0) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
 				dupes = await removeDuplicate(mscripts, m1n);
 				if (dupes) {
-				//	repairArray( mscripts );
+//					repairArray( mscripts );
 					fOne--;
-					console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.` );
+					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.`);
 				}
 			}
-			fTwo = hasDuplicate( mscripts, m2n );				
-			if (fTwo > 1) {
+			fTwo = hasDuplicate(mscripts, m2n);				
+			while (fTwo > 0) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
 				dupes = await removeDuplicate(mscripts, m2n);
 				if (dupes) {
-					repairArray( mscripts );
-					console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.` );
+//					repairArray( mscripts );
+					fTwo--;
+					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.`);
 				}
 			}
 			if (!fOne && !fTwo) {
