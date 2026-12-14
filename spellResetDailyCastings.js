@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.4.0";
+	const curVer = "v0.4.1";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -275,10 +275,10 @@ debugger
 	function removeDuplicate(s, t) {
 		let result = Boolean();
 		let keys = Array.from(s.scriptCalls.keys());
+		let scripts = s.system.scriptCalls;
 		for (let key of keys) {
 			if (s.scriptCalls.get(key).value === t) {
-				s.scriptCalls.delete(key);
-				for (let scr of s.system.scriptCalls) {
+				for (let scr of scripts) {
 					if (scr._id === key) {
 						delete scr;
 						s.system.scriptCalls.sort();
@@ -287,6 +287,7 @@ debugger
 						break;
 					}
 				}
+				s.scriptCalls.delete(key);
 			}
 			if (result) break;
 		}
