@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.4.1";
+	const curVer = "v0.4.2";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -191,11 +191,8 @@ debugger
 			}
 		} 
 		//	reset the variables for macro checking
-		detect = "";
-		fZero = false;
-		fOne = false;
-		fTwo = false;
-	}
+		detect = String(), fZero = Boolean(), fOne = Number(-1), fTwo = Number(-1);	
+}
 
 /* ---- Update the Feature and spellbook spellPoints value to max ---------------------	*/
 	attr = `system.attributes.spells.spellbooks.${spBook}.spellPoints.value`;
