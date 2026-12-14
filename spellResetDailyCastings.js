@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.13";
+	const curVer = "v0.3.14";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -87,7 +87,7 @@
 		cost: ""
 	}
 
-	let fZero = Boolean(), fOne = Number(), fTwo = Number();
+	let fZero = Boolean(), fOne = Number(-1), fTwo = Number(-1);
 	const lm = await fromUuid(_deleteScriptCalls);
 	//game.macros.get(_deleteScriptCalls);
 
@@ -167,7 +167,7 @@
 		let detect = ""
 		let mscripts = s.scriptCalls;
 debugger
-		if (foundry.utils.isEmpty(mscripts)) {
+		if (mscripts && !mscripts.contents.length) {
 		//	we have no collection present
 //debugger
 		/*	CREATE <scriptCalls> in <buff> ------------------------------------- */
