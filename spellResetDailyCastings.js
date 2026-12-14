@@ -24,13 +24,25 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.9";
+	const curVer = "v0.3.10";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
-	const useAction = "Compendium.crp-contents.crp-macros.Macro.VgwfQ1Hk2rC4NOXB";
-	const updateCastings = "Compendium.crp-contents.crp-macros.Macro.A1aJCl2GXOksQe8J";
-	const _deleteScriptCalls = "Compendium.crp-contents.crp-macros.Macro.WzUVhGzEHPyY67kY";
+	if (!game.modules.get("crp-contents")?.active) {
+		let msg = 'Module: "Classic Roleplaying Contents PF1e" must be active to work!';
+		ui.notifications.error(msg);
+		return;
+	}
+	//	don't hard-code uuid in case pack changes
+	const useAction = game.packs.get("crp-contents.crp-macros").index.contents
+		.filter(f=> f.name === "useAction")
+		.at(0).uuid;
+	const updateCastings = game.packs.get("crp-contents.crp-macros").index.contents
+		.filter(f=> f.name === "updateCastings")
+		.at(0).uuid;
+	const _deleteScriptCalls = game.packs.get("crp-contents.crp-macros").index.contents
+		.filter(f=> f.name === "_deleteScriptCalls")
+		.at(0).uuid;
 //	=========================================================
     if (action.tag !== "reset") return;
 
@@ -181,12 +193,13 @@ debugger
 				console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] fixed ${detect} macro(s).` );
 			} 
 			fOne = hasDuplicate( mscripts, m1n );
-			if (fOne > 1) {
+			while (fOne > 0) {
 			//	remove the duplicate macro at current "index", restart the search
 				detect = "duplicate";
 				dupes = await removeDuplicate(mscripts, m1n);
 				if (dupes) {
 				//	repairArray( mscripts );
+					fOne--;
 					console.log( `${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.` );
 				}
 			}
@@ -320,24 +333,27 @@ debugger
 	}
 	
 	function removeDuplicate(a, t) {
-		let result = false;
+		let result = Boolean();
 		let keys = Array.from(a.keys());
 		for (let key of keys) {
-			let cont = a.get(key)?.contents;
-			if (cont.value === t) {
+			if (a.get(key).value === t) {
 				a.delete(key);
 				result = true;
+				break;
 			}
 		};
 		return result;
 	}
 
+/**
+	no longer valid
 	function numDuplicates(a, t) {
 		const cDuplicates = a.contents.filter(s => (s.value === t));
 		const result = (cDuplicates.length - 1);
 		return result;
 	}
-	
+*/
+
 	function hasMatch(a, t) {
 		const cMatch = a.contents.filter(s => (s.value === t));
 		const result = (cMatch.length === 1);
