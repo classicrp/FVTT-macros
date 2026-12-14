@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.11";
+	const curVer = "v0.3.12";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -34,10 +34,10 @@
 		return;
 	}
 	//	don't hard-code uuid in case pack changes
-	const useAction = game.packs.get("crp-contents.crp-macros").index.contents
+	const m1n = game.packs.get("crp-contents.crp-macros").index.contents
 		.filter(f=> f.name === "useAction")
 		.at(0).uuid;
-	const updateCastings = game.packs.get("crp-contents.crp-macros").index.contents
+	const m2n = game.packs.get("crp-contents.crp-macros").index.contents
 		.filter(f=> f.name === "updateCastings")
 		.at(0).uuid;
 	const _deleteScriptCalls = game.packs.get("crp-contents.crp-macros").index.contents
@@ -88,8 +88,6 @@
 	}
 
 	let fZero = Boolean(), fOne = Number(), fTwo = Number();
-	const m1n = useAction;
-	const m2n = updateCastings;
 	const lm = await fromUuid(_deleteScriptCalls);
 	//game.macros.get(_deleteScriptCalls);
 
@@ -195,23 +193,23 @@ debugger
 			fOne = hasDuplicate(mscripts, m1n);
 			while (fOne > 0) {
 			//	remove the duplicate macro at current "index", restart the search
-				detect = "duplicate";
+//				detect = "duplicate";
 				dupes = await removeDuplicate(mscripts, m1n);
 				if (dupes) {
 //					repairArray( mscripts );
 					fOne--;
-					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.`);
+					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed duplicate "Use" macro.`);
 				}
 			}
 			fTwo = hasDuplicate(mscripts, m2n);				
 			while (fTwo > 0) {
 			//	remove the duplicate macro at current "index", restart the search
-				detect = "duplicate";
+//				detect = "duplicate";
 				dupes = await removeDuplicate(mscripts, m2n);
 				if (dupes) {
 //					repairArray( mscripts );
 					fTwo--;
-					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed ${detect} macro.`);
+					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed duplicate "postUse" macro.`);
 				}
 			}
 			if (!fOne && !fTwo) {
@@ -381,7 +379,7 @@ function createScriptCallData() {
 			img: "modules/game-icons-net-font/svg/movement-sensor.svg",
 			name: "useAction",
 			type: "macro",
-			value: useAction,	// "Compendium.crp-contents.crp-macros.Macro.VgwfQ1Hk2rC4NOXB",
+			value: m1n,
 			_id: foundry.utils.randomID(8)
 		},
 		{
@@ -390,7 +388,7 @@ function createScriptCallData() {
 			img: "icons/magic/life/crosses-trio-red.webp", 
 			name: "updateCastings", 
 			type: "macro", 
-			value: updateCastings,	// "Compendium.crp-contents.crp-macros.Macro.A1aJCl2GXOksQe8J", 
+			value: m2n,
 			_id: foundry.utils.randomID(8)
 		}
 	];
