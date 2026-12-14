@@ -24,7 +24,7 @@
 *						on said item.
 *	@return	null
 */
-	const curVer = "v0.3.14";
+	const curVer = "v0.3.15";
 	const head = `Macro.spellResetDailyCastings(${curVer}): `;
 	let msg = "";
 	let failState = false;
@@ -179,7 +179,7 @@ debugger
 			}
 
 		} else {
-			let dupes = Boolean(), chkDupes = Boolean();
+			let dupes = Boolean(); //, chkDupes = Boolean();
 			fZero = hasMalformed( mscripts );
 			if (fZero) {
 			//	remove the malformed macros
@@ -198,7 +198,7 @@ debugger
 				if (dupes) {
 //					repairArray( mscripts );
 					fOne--;
-					chkDupes = true;
+//					chkDupes = true;
 					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed duplicate "Use" macro.`);
 				}
 			}
@@ -210,11 +210,12 @@ debugger
 				if (dupes) {
 //					repairArray( mscripts );
 					fTwo--;
-					chkDupes = true;
+//					chkDupes = true;
 					console.log(`${actor.name} (${s.system.spellbook}): ${s.name}[${level}] removed duplicate "postUse" macro.`);
 				}
 			}
-			if (!chkDupes) {
+			if (fOne === -1 && fTwo === -1) {
+			//	Neither macro are detected	
 				await pf1.components.ItemScriptCall.create(createScriptCallData(), { parent: mitem });
 			}
 //			if (!hasMatch( mscripts, m1n )) {
