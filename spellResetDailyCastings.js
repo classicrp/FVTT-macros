@@ -40,9 +40,9 @@
 	const m2n = game.packs.get("crp-contents.crp-macros").index.contents
 		.filter(f=> f.name === "updateCastings")
 		.at(0).uuid;
-//	const _deleteScriptCalls = game.packs.get("crp-contents.crp-macros").index.contents
-//		.filter(f=> f.name === "_deleteScriptCalls")
-//		.at(0).uuid;
+	const _deleteScriptCalls = game.packs.get("crp-contents.crp-macros").index.contents
+		.filter(f=> f.name === "_deleteScriptCalls")
+		.at(0).uuid;
 //	=========================================================
     if (action.tag !== "reset") return;
 
