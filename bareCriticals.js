@@ -1,6 +1,6 @@
-const _VERSION = '0.2.7';
+const _VERSION = '0.2.8';
 const _VERBOSE = true;
-const _SHOW = true;
+const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 
 /*	Changes chat output for an attack by removing all formula data that is
@@ -46,7 +46,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	let srcs = await foundry.utils.getProperty(shared, ATTR_CHAT_ATK);
 	result = [];
 
-	if (_SHOW) debugger
+	if (_DEBUG) debugger
 	
 	for (let s of srcs) {
 		rolls = s[ATTR_CRIT_DMG][ATTR_ROLLS];
@@ -112,14 +112,14 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				rslt = await rolls.push(roll);
 			}
 			if (_VERBOSE) console.log("After:", rolls);
-			rslt = await fixRolls(rolls);
+			await fixRolls(rolls);
 			let critDmg = await getPropertySum(rolls, ATTR_TOT);
 			let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
 			sum = critDmg + dmgTot;
 			rslt = await foundry.utils.setProperty(s, ATTR_CRITDMG_TOT, sum);
 			if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 		}
-		if (_SHOW) debugger
+		if (_DEBUG) debugger
 	}
 return
 
@@ -141,7 +141,7 @@ function collectLikeRolls(s, a) {
 	let current = null;
 	let promise = [];
 	const len = a.length;
-	if (_SHOW) debugger
+	if (_DEBUG) debugger
 	for (let i = 0; i < len; i++) {
 		//	step through each one and compare to next ones
 		current = a[i];
@@ -222,7 +222,7 @@ function getPropertySum(a, attr) {
 
 function getDamageRollData(r) {
 	//	Grab the needed data from the current <roll>
-	if (_SHOW) debugger
+	if (_DEBUG) debugger
 	return {
 		formula: foundry.utils.getProperty(r, ATTR_FRML),
 		options: foundry.utils.getProperty(r, ATTR_OPTS),
