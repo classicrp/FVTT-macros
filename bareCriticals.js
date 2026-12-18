@@ -50,6 +50,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	
 	for (let s of srcs) {
 		rolls = s[ATTR_CRIT_DMG][ATTR_ROLLS];
+		if (!rolls.length) continue;
 		len = rolls.length;
 		sum = await foundry.utils.getProperty(s, ATTR_DMG_TOT);
 		for (let i = 0; i < len; i++) {
@@ -102,7 +103,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				//	Make a new roll based on changes
 				//	.DamageRoll(e, t, s) where e = formula, t = data, s = options
 				let roll = await new pf1.dice.DamageRoll(
-					drd.formula, 
+					pf1.utils.formula.simplify(drd.formula), 
 					drd.data,
 					drd.options
 				).evaluate();
@@ -146,7 +147,7 @@ function collectLikeRolls(s, a) {
 		//	step through each one and compare to next ones
 		current = a[i];
 		if (foundry.utils.isEmpty(current)) continue;
-		frml = current[ATTR_FRML];
+		frml = pf1.utils.formula.simplify(current[ATTR_FRML]);
 		indices = [];
 		fltrd = [];
 		rslt = a.forEach(getMatchingIndices);
@@ -224,7 +225,7 @@ function getDamageRollData(r) {
 	//	Grab the needed data from the current <roll>
 	if (_DEBUG) debugger
 	return {
-		formula: foundry.utils.getProperty(r, ATTR_FRML),
+		formula: pf1.utils.formula.simplify(foundry.utils.getProperty(r, ATTR_FRML)),
 		options: foundry.utils.getProperty(r, ATTR_OPTS),
 		data: foundry.utils.getProperty(r, ATTR_DATA)
 	}
