@@ -1,4 +1,4 @@
-const _VERSION = '0.3.6';
+const _VERSION = '0.3.7';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -17,6 +17,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_FRML = "_formula";
 	const ATTR_FLVR = "flavor";
 	const ATTR_SMPL = "simplify";
+	const ATTR_EXPR = "expression";
 	// Switched to "formula" to see if changing it also changes "_formula".  Did not work other way around.
 	//	"formula" only has a _getter so is derived.
 	const ATTR_TRMS = "terms";
@@ -61,8 +62,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			} else {
 			//	Match <rolls> formula to only include die expression
 
-				flvr = r.terms?.[0][ATTR_FLVR];
-				fltrd = r.terms?.[0][ATTR_SMPL];
+				flvr = r.terms?.[0][ATTR_FLVR] || "Roll";
+				fltrd = r.terms?.[0][ATTR_SMPL] || r.terms?.[0][ATTR_EXPR];
 			}
 			
 			if (fltrd === String()) {
@@ -71,12 +72,20 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			}
 
 			//	Change <rolls> formula to that of dice rolls only
-			rslt = await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
-			length = r[ATTR_TRMS].length;
-			for (let n = length; n !== 1; n--) {
-				//	remove all <terms> not class [Die]
-				await r[ATTR_TRMS].pop();
-			}
+			/**
+			*	See if terms[0] is [Die] and not [FunctionTermPF]
+			*	if ([Die]) {
+			*		rslt = await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
+			*		length = r[ATTR_TRMS].length;
+			*		for (let n = length; n !== 1; n--) {
+			*		//	remove all <terms> not class [Die]
+			*			await r[ATTR_TRMS].pop();
+			*		}
+			*	} else {
+			*	//	Create [Die] and swap
+			*		let [nmbr, dieSze] = fltrd.split("d");
+			*		const nDie = new Die({ formula: fltrd, options: {flavor: flvr} })})
+			*	}
 		}
 		rslt = await collectLikeRolls(srcs, rolls);
 		if (rslt.length > 0) {
