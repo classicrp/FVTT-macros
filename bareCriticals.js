@@ -1,4 +1,4 @@
-const _VERSION = '0.3.0';
+const _VERSION = '0.3.1';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -61,7 +61,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			} else {
 			//	Match <rolls> formula to only include die expression
 
-				flvr = r[ATTR_DIE][ATTR_FLVR];
+				flvr = r.terms?.[0][ATTR_FLVR];
 				if (r[ATTR_FRML].includes('sizeRoll')) {
 				//	sizeRoll must be present, [Roll] is optional
 					fltrd = r[ATTR_FRML].match(RGX_SZRL);
