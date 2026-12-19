@@ -99,9 +99,6 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			//	remove all <terms> not class [Die]
 				await r[ATTR_TRMS].pop();
 			}
-			} else {
-				if (_DEBUG) debugger;
-			}
 		}
 		rslt = await collectLikeRolls(srcs, rolls);
 		if (rslt.length > 0) {
