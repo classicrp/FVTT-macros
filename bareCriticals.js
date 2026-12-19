@@ -1,4 +1,4 @@
-const _VERSION = '0.3.8';
+const _VERSION = '0.3.9';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -62,7 +62,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			} else {
 			//	Match <rolls> formula to only include die expression
 
-				flvr = r.terms?.[0][ATTR_FLVR] || "Roll";
+				flvr = r[ATTR_TRMS_OPT_FLV] || "Roll";
 				fltrd = r.terms?.[0][ATTR_SMPL] || r.terms?.[0][ATTR_EXPR];
 			}
 			
@@ -72,7 +72,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			}
 
 			if (r.terms?.[0].constructor.name === "Die") {
-			//	See if terms[0] is [Die] and not [FunctionTermPF] 
+			//	See if terms[0] is class [Die] not [FunctionTermPF] 
 				rslt = await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
 				length = r[ATTR_TRMS].length;
 				for (let n = length; n !== 1; n--) {
@@ -89,7 +89,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 					number: parseInt(num), 
 					faces: parseInt(faces), 
 					results: [{ 
-						result: ?, 
+						result: r[ATTR_TRMS_TOT], 
 						active: true 
 					}], 
 					evaluated: true 
