@@ -1,4 +1,4 @@
-const _VERSION = '0.3.13';
+const _VERSION = '0.3.14';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -30,6 +30,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_TRMZ_EXP = "terms.0.expression";
 	const ATTR_TRMZ_SMP = "terms.0.simplify";
 	const ATTR_TRMZ_FLV = "terms.0.options.flavor";
+	const ATTR_TRMZ_CLS = "terms.0.constructor.name";
 	const ATTR_TOT = "_total";
 	const ATTR_DATA = "data";
 	const ATTR_OPTS = "options";
@@ -74,7 +75,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				continue;
 			}
 
-			if (r.terms?.[0].constructor.name === "Die") {
+			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) === "Die") {
 			//	See if terms[0] is class [Die] not [FunctionTermPF] 
 				await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
 			} else {
