@@ -1,4 +1,4 @@
-const _VERSION = '0.3.19';
+const _VERSION = '0.3.20';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -131,18 +131,15 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 					rslt = await delete rolls[n];
 					rslt = await rolls.push(roll);
 				}
-				if (_VERBOSE) console.log("After:", rolls);
-				await fixRolls(rolls);
-				let critDmg = await getPropertySum(rolls, ATTR_TOT);
-				let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
-				sum = critDmg + dmgTot;
-				rslt = await foundry.utils.setProperty(s, ATTR_CRITDMG_TOT, sum);
-				if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 			}
-		} else {
-		//	Update total rolls
-		
 		}
+		if (_VERBOSE) console.log("After:", rolls);
+		await fixRolls(rolls);
+		let critDmg = await getPropertySum(rolls, ATTR_TOT);
+		let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
+		sum = critDmg + dmgTot;
+		rslt = await foundry.utils.setProperty(s, ATTR_CRITDMG_TOT, sum);
+		if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 	}
 return
 
