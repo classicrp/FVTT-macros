@@ -1,4 +1,4 @@
-const _VERSION = '0.3.4';
+const _VERSION = '0.3.5';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -50,13 +50,13 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 		len = rolls.length;
 		sum = await foundry.utils.getProperty(s, ATTR_DMG_TOT);
 		for (let i = 0; i < len; i++) {
-			fltrd = Array();
+			fltrd = String();
 			let rolled = 0, length = 0, r = rolls[i];
 			type = foundry.utils.getProperty(r, ATTR_OPT_TYP);
 
 			if (type === "crit") {
 			//	"crit" line specifically, keep as is
-				await fltrd.push(r[ATTR_FRML]);
+				fltrd = r[ATTR_FRML];
 
 			} else {
 			//	Match <rolls> formula to only include die expression
