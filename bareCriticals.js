@@ -1,4 +1,4 @@
-const _VERSION = '0.3.17';
+const _VERSION = '0.3.18';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -77,7 +77,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			}
 
 			const tot = foundry.utils.getProperty(r, ATTR_TRMZ_TOT);
-			const roll = foundry.utils.getProperty(r, ATTR_TRMZ_RSLT);
+			const roll = foundry.utils.getProperty(r, ATTR_TRMZ_RSLT) || tot;
 
 			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) === "Die") {
 			//	See if terms[0] is class [Die] not [FunctionTermPF] 
