@@ -1,4 +1,4 @@
-const _VERSION = '0.2.8';
+const _VERSION = '0.3.0';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -14,7 +14,9 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_CRITDMG_HLF = "critDamage.half";
 	const ATTR_CRIT_DMG = "critDamage";
 	const ATTR_ROLLS = "rolls";
-	const ATTR_FRML = "_formula";	
+	const ATTR_FRML = "_formula";
+	const ATTR_FLVR = "flavor";
+	const ATTR_DIE = "terms?.[0]";
 	// Switched to "formula" to see if changing it also changes "_formula".  Did not work other way around.
 	//	"formula" only has a _getter so is derived.
 	const ATTR_TRMS = "terms";
@@ -32,19 +34,13 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_OPT_DMGTYP = "options.damageType";
 
 	const RGX_SZRL = /(sizeRoll\(([^)]+)\)(?:\[([^\]]+)\])?)/i;
-	const RGX_ROLL = /\b(?:\d+d\d+|\d+)\[Roll\]/i;
+	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
 
-	let rslt;
-	let fltrd;
-	let frml;
-	let type;
-	let rolls;
-	let len;
-	let indices = [];
-	let sum;
-	let chkSZRL = false;
+	let rslt, fltrd, frml, flvr, type, rolls, len, sum;
+	let indices = Array();
+	let chkSZRL = Boolean();
 	let srcs = await foundry.utils.getProperty(shared, ATTR_CHAT_ATK);
-	result = [];
+	result = Array();
 
 	if (_DEBUG) debugger
 	
@@ -54,26 +50,25 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 		len = rolls.length;
 		sum = await foundry.utils.getProperty(s, ATTR_DMG_TOT);
 		for (let i = 0; i < len; i++) {
-			fltrd = [];
-			let rolled = 0;
-			let length = 0;
-			let r = rolls[i];
+			fltrd = Array();
+			let rolled = 0, length = 0, r = rolls[i];
 			type = foundry.utils.getProperty(r, ATTR_OPT_TYP);
 
 			if (type === "crit") {
-				//	"crit" line specifically, keep as is
+			//	"crit" line specifically, keep as is
 				rslt = await fltrd.push(r[ATTR_FRML]);
 
 			} else {
-				//	Match <rolls> formula to only include die expression
+			//	Match <rolls> formula to only include die expression
 
+				flvr = r[ATTR_DIE][ATTR_FLVR];
 				if (r[ATTR_FRML].includes('sizeRoll')) {
-					//	sizeRoll must be present, [Roll] is optional
+				//	sizeRoll must be present, [Roll] is optional
 					fltrd = r[ATTR_FRML].match(RGX_SZRL);
 					chkSZRL = true;
 
 				} else {
-					//	[Roll] must be present for this capture
+				//	Just grab the "dice" portion of the formula
 					fltrd = r[ATTR_FRML].match(RGX_ROLL);
 					chkSZRL = false;
 				}
@@ -84,10 +79,10 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			}
 
 			//	Change <rolls> formula to that of dice rolls only
-			rslt = await foundry.utils.setProperty(r, ATTR_FRML, fltrd.at(0));
+			rslt = await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
 			length = r[ATTR_TRMS].length;
 			for (let n = length; n !== 1; n--) {
-				//	remove all <terms> not a die roll
+				//	remove all <terms> not class [Die]
 				await r[ATTR_TRMS].pop();
 			}
 		}
@@ -150,7 +145,7 @@ function collectLikeRolls(s, a) {
 		frml = pf1.utils.formula.simplify(current[ATTR_FRML]);
 		indices = [];
 		fltrd = [];
-		rslt = a.forEach(getMatchingIndices);
+		rslt = getMatchingIndices(item, index, a);
 		let number = fltrd.length;
 		if (fltrd && number !== 0) {
 			//	We have multiples of current index
