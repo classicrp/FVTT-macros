@@ -1,4 +1,4 @@
-const _VERSION = '0.3.9';
+const _VERSION = '0.3.10';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -26,8 +26,9 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_TRMS_TOT = "terms.0.total";
 	const ATTR_TRMS_RSLT = "terms.0.results.0.result";
 	const ATTR_TRMS_NMBR = "terms.0._number";
-	const ATTR_TRMS_OPT_FLV = "terms.0.options.flavor";
 	const ATTR_TRMS_EXP = "terms.0.expression";
+	const ATTR_TRMS_SMP = "terms.0.simplify";
+	const ATTR_TRMS_OPT_FLV = "terms.0.options.flavor";
 	const ATTR_TOT = "_total";
 	const ATTR_DATA = "data";
 	const ATTR_OPTS = "options";
@@ -62,8 +63,9 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			} else {
 			//	Match <rolls> formula to only include die expression
 
-				flvr = r[ATTR_TRMS_OPT_FLV] || "Roll";
-				fltrd = r.terms?.[0][ATTR_SMPL] || r.terms?.[0][ATTR_EXPR];
+				flvr = foundry.utils.getProperty(r, ATTR_TRMS_OPT_FLV) || "Roll";
+				fltrd = foundry.utils.getProperty(r, ATTR_TRMS_SMP) 
+					|| foundry.utils.getProperty(r, ATTR_TRMS_EXP);
 			}
 			
 			if (fltrd === String()) {
