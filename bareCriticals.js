@@ -1,4 +1,4 @@
-const _VERSION = '0.3.1';
+const _VERSION = '0.3.2';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -16,7 +16,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_ROLLS = "rolls";
 	const ATTR_FRML = "_formula";
 	const ATTR_FLVR = "flavor";
-	const ATTR_DIE = "terms?.[0]";
+	const ATTR_EXPR = "expression";
 	// Switched to "formula" to see if changing it also changes "_formula".  Did not work other way around.
 	//	"formula" only has a _getter so is derived.
 	const ATTR_TRMS = "terms";
@@ -36,7 +36,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const RGX_SZRL = /(sizeRoll\(([^)]+)\)(?:\[([^\]]+)\])?)/i;
 	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
 
-	let rslt, fltrd, frml, flvr, type, rolls, len, sum;
+	let expr, fltrd, frml, flvr, len, rolls, rslt, sum, type;
 	let indices = Array();
 	let chkSZRL = Boolean();
 	let srcs = await foundry.utils.getProperty(shared, ATTR_CHAT_ATK);
@@ -62,6 +62,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			//	Match <rolls> formula to only include die expression
 
 				flvr = r.terms?.[0][ATTR_FLVR];
+				expr = r.terms?.[0][ATTR_EXPR];
 				if (r[ATTR_FRML].includes('sizeRoll')) {
 				//	sizeRoll must be present, [Roll] is optional
 					fltrd = r[ATTR_FRML].match(RGX_SZRL);
