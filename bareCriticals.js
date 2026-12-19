@@ -1,4 +1,4 @@
-const _VERSION = '0.3.10';
+const _VERSION = '0.3.12';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -21,6 +21,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	// Switched to "formula" to see if changing it also changes "_formula".  Did not work other way around.
 	//	"formula" only has a _getter so is derived.
 	const ATTR_TRMS = "terms";
+	const ATTR_TRMZ = "terms.0";
 	const ATTR_EVAL = "_evaluated";
 	const ATTR_TRMS_EVAL = "terms.0._evaluated";
 	const ATTR_TRMS_TOT = "terms.0.total";
@@ -75,12 +76,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 
 			if (r.terms?.[0].constructor.name === "Die") {
 			//	See if terms[0] is class [Die] not [FunctionTermPF] 
-				rslt = await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
-				length = r[ATTR_TRMS].length;
-				for (let n = length; n !== 1; n--) {
-				//	remove all <terms> not class [Die]
-					await r[ATTR_TRMS].pop();
-				}
+				await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
 			} else {
 			//	Create [Die] and swap
 				let [num, faces] = fltrd.split("d");
@@ -91,11 +87,19 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 					number: parseInt(num), 
 					faces: parseInt(faces), 
 					results: [{ 
-						result: r[ATTR_TRMS_TOT], 
+						result: foundry.utils.getProperty(r, ATTR_TRMS_TOT), 
 						active: true 
 					}], 
 					evaluated: true 
 				});
+				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
+			}
+			length = r[ATTR_TRMS].length;
+			for (let n = length; n !== 1; n--) {
+			//	remove all <terms> not class [Die]
+				await r[ATTR_TRMS].pop();
+			}
+			} else {
 				if (_DEBUG) debugger;
 			}
 		}
