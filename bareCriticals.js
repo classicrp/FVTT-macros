@@ -1,4 +1,4 @@
-const _VERSION = '0.3.15';
+const _VERSION = '0.3.16';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -71,6 +71,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			}
 			
 			if (fltrd === String()) {
+			//	No damage is present, remove from output
 				await delete rolls[i];
 				continue;
 			}
@@ -135,6 +136,9 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				rslt = await foundry.utils.setProperty(s, ATTR_CRITDMG_TOT, sum);
 				if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 			}
+		} else {
+		//	Update total rolls
+		
 		}
 	}
 return
