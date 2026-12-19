@@ -1,4 +1,4 @@
-const _VERSION = '0.3.20';
+const _VERSION = '0.3.21';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -87,6 +87,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			//	Create [Die] and override
 				let [num, faces] = fltrd.split("d");
 				const nDie = new Die({ 
+					_formula: fltrd,
 					options: {
 						flavor: flvr
 					}, 
@@ -96,7 +97,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 						result: tot, 
 						active: true 
 					}], 
-					evaluated: true 
+					_evaluated: true 
 				});
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 				await foundry.utils.setProperty(r, ATTR_TOT, tot);
