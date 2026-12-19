@@ -1,4 +1,4 @@
-const _VERSION = '0.3.5';
+const _VERSION = '0.3.6';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -16,7 +16,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_ROLLS = "rolls";
 	const ATTR_FRML = "_formula";
 	const ATTR_FLVR = "flavor";
-	const ATTR_EXPR = "expression";
+	const ATTR_SMPL = "simplify";
 	// Switched to "formula" to see if changing it also changes "_formula".  Did not work other way around.
 	//	"formula" only has a _getter so is derived.
 	const ATTR_TRMS = "terms";
@@ -62,13 +62,10 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			//	Match <rolls> formula to only include die expression
 
 				flvr = r.terms?.[0][ATTR_FLVR];
-				expr = r.terms?.[0][ATTR_EXPR];
-				try {
-					fltrd = pf1.utils.formula.simplify(expr);
-				} catch(e) {};
+				fltrd = r.terms?.[0][ATTR_SMPL];
 			}
 			
-			if (foundry.utils.isEmpty(fltrd)) {
+			if (fltrd === String()) {
 				await delete rolls[i];
 				continue;
 			}
