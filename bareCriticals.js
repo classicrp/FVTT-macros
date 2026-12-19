@@ -1,4 +1,4 @@
-const _VERSION = '0.3.7';
+const _VERSION = '0.3.8';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -71,21 +71,31 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				continue;
 			}
 
-			//	Change <rolls> formula to that of dice rolls only
-			/**
-			*	See if terms[0] is [Die] and not [FunctionTermPF]
-			*	if ([Die]) {
-			*		rslt = await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
-			*		length = r[ATTR_TRMS].length;
-			*		for (let n = length; n !== 1; n--) {
-			*		//	remove all <terms> not class [Die]
-			*			await r[ATTR_TRMS].pop();
-			*		}
-			*	} else {
-			*	//	Create [Die] and swap
-			*		let [nmbr, dieSze] = fltrd.split("d");
-			*		const nDie = new Die({ formula: fltrd, options: {flavor: flvr} })})
-			*	}
+			if (r.terms?.[0].constructor.name === "Die") {
+			//	See if terms[0] is [Die] and not [FunctionTermPF] 
+				rslt = await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
+				length = r[ATTR_TRMS].length;
+				for (let n = length; n !== 1; n--) {
+				//	remove all <terms> not class [Die]
+					await r[ATTR_TRMS].pop();
+				}
+			} else {
+			//	Create [Die] and swap
+				let [num, faces] = fltrd.split("d");
+				const nDie = new Die({ 
+					options: {
+						flavor: flvr
+					}, 
+					number: parseInt(num), 
+					faces: parseInt(faces), 
+					results: [{ 
+						result: ?, 
+						active: true 
+					}], 
+					evaluated: true 
+				});
+				if (_DEBUG) debugger;
+			}
 		}
 		rslt = await collectLikeRolls(srcs, rolls);
 		if (rslt.length > 0) {
