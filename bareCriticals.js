@@ -1,4 +1,4 @@
-const _VERSION = '0.3.22';
+const _VERSION = '0.3.23';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -97,7 +97,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 			}
 			await foundry.utils.setProperty(r, ATTR_TOT, tot);
-			await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
+			await foundry.utils.setProperty(r, ATTR_FRML, `${fltrd}[${flvr}]`);
 			length = r[ATTR_TRMS].length;
 			for (let n = length; n !== 1; n--) {
 			//	remove all <terms> not class [Die]
