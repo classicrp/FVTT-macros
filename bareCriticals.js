@@ -1,4 +1,4 @@
-const _VERSION = '0.3.14';
+const _VERSION = '0.3.15';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -103,36 +103,39 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				await r[ATTR_TRMS].pop();
 			}
 		}
-		rslt = await collectLikeRolls(srcs, rolls);
-		if (rslt.length > 0) {
-		//	Only do this section if rolls were combined
-			//	await reroll(rolls);
-			if (_VERBOSE) console.log("Before:", rolls);
-			len = rolls.length;
-			for (let n = 0; n < len; n++) { 
-				if (foundry.utils.isEmpty(rolls[n])) continue;
-				const drd = await getDamageRollData(rolls[n]);
-				//	Make a new roll based on changes
-				//	.DamageRoll(e, t, s) where e = formula, t = data, s = options
-				let roll = await new pf1.dice.DamageRoll(
-					pf1.utils.formula.simplify(drd.formula), 
-					drd.data,
-					drd.options
-				).evaluate();
-				if (_VERBOSE) console.log("New Roll:", roll);
-				//	Update the whole roll
-				rslt = await delete rolls[n];
-				rslt = await rolls.push(roll);
+		if (rolls.length > 1) {
+		//	Combine to a single roll if same "die" types
+			if (_DEBUG) debugger
+			rslt = await collectLikeRolls(srcs, rolls);
+			if (rslt.length > 0) {
+			//	Only do this section if rolls were combined
+				//	await reroll(rolls);
+				if (_VERBOSE) console.log("Before:", rolls);
+				len = rolls.length;
+				for (let n = 0; n < len; n++) { 
+					if (foundry.utils.isEmpty(rolls[n])) continue;
+					const drd = await getDamageRollData(rolls[n]);
+					//	Make a new roll based on changes
+					//	.DamageRoll(e, t, s) where e = formula, t = data, s = options
+					let roll = await new pf1.dice.DamageRoll(
+						pf1.utils.formula.simplify(drd.formula), 
+						drd.data,
+						drd.options
+					).evaluate();
+					if (_VERBOSE) console.log("New Roll:", roll);
+					//	Update the whole roll
+					rslt = await delete rolls[n];
+					rslt = await rolls.push(roll);
+				}
+				if (_VERBOSE) console.log("After:", rolls);
+				await fixRolls(rolls);
+				let critDmg = await getPropertySum(rolls, ATTR_TOT);
+				let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
+				sum = critDmg + dmgTot;
+				rslt = await foundry.utils.setProperty(s, ATTR_CRITDMG_TOT, sum);
+				if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 			}
-			if (_VERBOSE) console.log("After:", rolls);
-			await fixRolls(rolls);
-			let critDmg = await getPropertySum(rolls, ATTR_TOT);
-			let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
-			sum = critDmg + dmgTot;
-			rslt = await foundry.utils.setProperty(s, ATTR_CRITDMG_TOT, sum);
-			if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 		}
-		if (_DEBUG) debugger
 	}
 return
 
