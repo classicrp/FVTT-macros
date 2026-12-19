@@ -1,4 +1,4 @@
-const _VERSION = '0.3.12';
+const _VERSION = '0.3.13';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -23,13 +23,13 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_TRMS = "terms";
 	const ATTR_TRMZ = "terms.0";
 	const ATTR_EVAL = "_evaluated";
-	const ATTR_TRMS_EVAL = "terms.0._evaluated";
-	const ATTR_TRMS_TOT = "terms.0.total";
-	const ATTR_TRMS_RSLT = "terms.0.results.0.result";
-	const ATTR_TRMS_NMBR = "terms.0._number";
-	const ATTR_TRMS_EXP = "terms.0.expression";
-	const ATTR_TRMS_SMP = "terms.0.simplify";
-	const ATTR_TRMS_OPT_FLV = "terms.0.options.flavor";
+	const ATTR_TRMZ_EVAL = "terms.0._evaluated";
+	const ATTR_TRMZ_TOT = "terms.0.total";
+	const ATTR_TRMZ_RSLT = "terms.0.results.0.result";
+	const ATTR_TRMZ_NMBR = "terms.0._number";
+	const ATTR_TRMZ_EXP = "terms.0.expression";
+	const ATTR_TRMZ_SMP = "terms.0.simplify";
+	const ATTR_TRMZ_FLV = "terms.0.options.flavor";
 	const ATTR_TOT = "_total";
 	const ATTR_DATA = "data";
 	const ATTR_OPTS = "options";
@@ -64,9 +64,9 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			} else {
 			//	Match <rolls> formula to only include die expression
 
-				flvr = foundry.utils.getProperty(r, ATTR_TRMS_OPT_FLV) || "Roll";
-				fltrd = foundry.utils.getProperty(r, ATTR_TRMS_SMP) 
-					|| foundry.utils.getProperty(r, ATTR_TRMS_EXP);
+				flvr = foundry.utils.getProperty(r, ATTR_TRMZ_FLV) || "Roll";
+				fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP) 
+					|| foundry.utils.getProperty(r, ATTR_TRMZ_EXP);
 			}
 			
 			if (fltrd === String()) {
@@ -80,6 +80,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			} else {
 			//	Create [Die] and swap
 				let [num, faces] = fltrd.split("d");
+				const tot = foundry.utils.getProperty(r, ATTR_TRMZ_TOT);
 				const nDie = new Die({ 
 					options: {
 						flavor: flvr
@@ -87,12 +88,13 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 					number: parseInt(num), 
 					faces: parseInt(faces), 
 					results: [{ 
-						result: foundry.utils.getProperty(r, ATTR_TRMS_TOT), 
+						result: tot, 
 						active: true 
 					}], 
 					evaluated: true 
 				});
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
+				await foundry.utils.setProperty(r, ATTR_TOT, tot);
 			}
 			length = r[ATTR_TRMS].length;
 			for (let n = length; n !== 1; n--) {
@@ -178,21 +180,21 @@ function collectLikeRolls(s, a) {
 			//	Set new <._number> of dice on first index
 			if (!chkSZRL) {
 				// <
-				rslt = foundry.utils.setProperty(current, ATTR_TRMS_NMBR, number);
+				rslt = foundry.utils.setProperty(current, ATTR_TRMZ_NMBR, number);
 			}
 /*
 			//	Set combined dice rolls <.result> on first index
-			sum = getPropertySum(fltrd, ATTR_TRMS_RSLT);
-			rslt = foundry.utils.setProperty(current, ATTR_TRMS_RSLT, sum);
+			sum = getPropertySum(fltrd, ATTR_TRMZ_RSLT);
+			rslt = foundry.utils.setProperty(current, ATTR_TRMZ_RSLT, sum);
 			
 			
 			//	Set combined dice rolls <._total> on first index
 			rslt = foundry.utils.setProperty(current, ATTR_TOT, sum);
 
 			//	Set <.terms.0.options.expression> to new dice expression on first index
-			let flv = foundry.utils.getProperty(current, ATTR_TRMS_OPT_FLV);
+			let flv = foundry.utils.getProperty(current, ATTR_TRMZ_FLV);
 			let exprs = newFrml.replace(`[${flv}]`, "");
-			rslt = foundry.utils.setProperty(current, ATTR_TRMS_EXP, exprs);
+			rslt = foundry.utils.setProperty(current, ATTR_TRMZ_EXP, exprs);
 			
 
 			//	Re-evaluate the current <roll>
