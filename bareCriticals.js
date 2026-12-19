@@ -1,4 +1,4 @@
-const _VERSION = '0.3.16';
+const _VERSION = '0.3.17';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -76,13 +76,17 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				continue;
 			}
 
+			const tot = foundry.utils.getProperty(r, ATTR_TRMZ_TOT);
+			const roll = foundry.utils.getProperty(r, ATTR_TRMZ_RSLT);
+
 			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) === "Die") {
 			//	See if terms[0] is class [Die] not [FunctionTermPF] 
 				await foundry.utils.setProperty(r, ATTR_FRML, fltrd);
+				await foundry.utils.setProperty(r, ATTR_TOT, roll);
+			
 			} else {
 			//	Create [Die] and swap
 				let [num, faces] = fltrd.split("d");
-				const tot = foundry.utils.getProperty(r, ATTR_TRMZ_TOT);
 				const nDie = new Die({ 
 					options: {
 						flavor: flvr
@@ -90,13 +94,13 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 					number: parseInt(num), 
 					faces: parseInt(faces), 
 					results: [{ 
-						result: tot, 
+						result: roll, 
 						active: true 
 					}], 
 					evaluated: true 
 				});
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
-				await foundry.utils.setProperty(r, ATTR_TOT, tot);
+				await foundry.utils.setProperty(r, ATTR_TOT, roll);
 			}
 			length = r[ATTR_TRMS].length;
 			for (let n = length; n !== 1; n--) {
