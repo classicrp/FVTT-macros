@@ -1,4 +1,4 @@
-const _VERSION = '0.3.2';
+const _VERSION = '0.3.4';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -33,8 +33,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_OPT_TYP = "options.type";
 	const ATTR_OPT_DMGTYP = "options.damageType";
 
-	const RGX_SZRL = /(sizeRoll\(([^)]+)\)(?:\[([^\]]+)\])?)/i;
-	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
+//	const RGX_SZRL = /(sizeRoll\(([^)]+)\)(?:\[([^\]]+)\])?)/i;
+//	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
 
 	let expr, fltrd, frml, flvr, len, rolls, rslt, sum, type;
 	let indices = Array();
@@ -56,26 +56,20 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 
 			if (type === "crit") {
 			//	"crit" line specifically, keep as is
-				rslt = await fltrd.push(r[ATTR_FRML]);
+				await fltrd.push(r[ATTR_FRML]);
 
 			} else {
 			//	Match <rolls> formula to only include die expression
 
 				flvr = r.terms?.[0][ATTR_FLVR];
 				expr = r.terms?.[0][ATTR_EXPR];
-				if (r[ATTR_FRML].includes('sizeRoll')) {
-				//	sizeRoll must be present, [Roll] is optional
-					fltrd = r[ATTR_FRML].match(RGX_SZRL);
-					chkSZRL = true;
-
-				} else {
-				//	Just grab the "dice" portion of the formula
-					fltrd = r[ATTR_FRML].match(RGX_ROLL);
-					chkSZRL = false;
-				}
+				try {
+					fltrd = pf1.utils.formula.simplify(expr);
+				} catch(e) {};
 			}
+			
 			if (foundry.utils.isEmpty(fltrd)) {
-				rslt = await delete rolls[i];
+				await delete rolls[i];
 				continue;
 			}
 
