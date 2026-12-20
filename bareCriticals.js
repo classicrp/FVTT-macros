@@ -1,13 +1,12 @@
-const _VERSION = '0.3.23';
+const _VERSION = '0.4.0';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
-
-/*	Changes chat output for an attack by removing all formula data that is
-	not strictly a Die (or Dice) roll(s).  Does not currently include extras
-	from the [Roll Bonuses] module or anything other than default system.
+/**
+*	Changes chat output for a critical attack by removing all formula data that
+* 	is not strictly a Die (or Dice) roll(s).  Does not currently include extras
+*	from the "Roll Bonuses" module or anything other than default system.
 */
-
 	const ATTR_CHAT_ATK = "chatAttacks";
 	const ATTR_DMG_TOT = "damage.total";
 	const ATTR_CRITDMG_TOT = "critDamage.total";
@@ -18,8 +17,6 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_FLVR = "flavor";
 	const ATTR_SMPL = "simplify";
 	const ATTR_EXPR = "expression";
-	// Switched to "formula" to see if changing it also changes "_formula".  Did not work other way around.
-	//	"formula" only has a _getter so is derived.
 	const ATTR_TRMS = "terms";
 	const ATTR_TRMZ = "terms.0";
 	const ATTR_EVAL = "_evaluated";
@@ -40,7 +37,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 //	const RGX_SZRL = /(sizeRoll\(([^)]+)\)(?:\[([^\]]+)\])?)/i;
 //	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
 
-	let expr, fltrd, frml, flvr, len, rolls, rslt, sum, type;
+	let expr, fltrd, frml, flvr, rolls, rslt, sum, type;
 	let indices = Array();
 	let chkSZRL = Boolean();
 	let srcs = await foundry.utils.getProperty(shared, ATTR_CHAT_ATK);
@@ -51,20 +48,18 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	for (let s of srcs) {
 		rolls = s[ATTR_CRIT_DMG][ATTR_ROLLS];
 		if (!rolls.length) continue;
-		len = rolls.length;
 		sum = await foundry.utils.getProperty(s, ATTR_DMG_TOT);
-		for (let i = 0; i < len; i++) {
+		for (let i = 0; i < rolls.length; i++) {
 			fltrd = String();
 			let rolled = 0, length = 0, r = rolls[i];
 			type = foundry.utils.getProperty(r, ATTR_OPT_TYP);
 
 			if (type === "crit") {
-			//	"crit" line specifically, keep as is
+			//	A "crit" line specifically, keep as is
 				fltrd = r[ATTR_FRML];
 
 			} else {
 			//	Match <rolls> formula to only include die expression
-
 				flvr = foundry.utils.getProperty(r, ATTR_TRMZ_FLV) || "Roll";
 				fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP) 
 					|| foundry.utils.getProperty(r, ATTR_TRMZ_EXP);
@@ -112,8 +107,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			//	Only do this section if rolls were combined
 				//	await reroll(rolls);
 				if (_VERBOSE) console.log("Before:", rolls);
-				len = rolls.length;
-				for (let n = 0; n < len; n++) { 
+				for (let n = 0; n < rolls.length; n++) { 
 					if (foundry.utils.isEmpty(rolls[n])) continue;
 					const drd = await getDamageRollData(rolls[n]);
 					//	Make a new roll based on changes
@@ -140,27 +134,29 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	}
 return
 
+/**
+*	Take the rolls data and sort it so that any empty entries are pushed to 
+*	the end of the array.  Then walk the array backwards and push out those
+*	entries.
+*	@param  {array}  r - rolls() array.
+*	@returns  void.
+*/
 function fixRolls(r) {
-	let rslt = "";
-	let len = r.length;
-	rslt = r.sort();
-	for (let n = 0; n < len; n++) {
+	r.sort();
+	for (let n = 0; n < r.length; n++) {
 		if (foundry.utils.isEmpty(r[n])) {
 			// delete it
 			r.pop();
 		}
 	}
-	return
+	return;
 }
 
 function collectLikeRolls(s, a) {
-	let sum = 0;
-	let current = null;
-	let promise = [];
-	const len = a.length;
+	let sum = Number(), current, collectLikeRolls = Array();
 	if (_DEBUG) debugger
-	for (let i = 0; i < len; i++) {
-		//	step through each one and compare to next ones
+	for (let i = 0; i < a.length; i++) {
+	//	step through each one and compare to next ones
 		current = a[i];
 		if (foundry.utils.isEmpty(current)) continue;
 		frml = pf1.utils.formula.simplify(current[ATTR_FRML]);
@@ -169,14 +165,14 @@ function collectLikeRolls(s, a) {
 		rslt = getMatchingIndices(item, index, a);
 		let number = fltrd.length;
 		if (fltrd && number !== 0) {
-			//	We have multiples of current index
+		//	We have multiples of current index
 			let newFrml = "";
 			if (frml.at(1) === "d") {
-				//	Die expression
+			//	Die expression
 				newFrml = frml.replace(frml.at(0), number.toString());
 				chkSZRL = false;
 			} else if (frml.includes("sizeRoll")) {
-				//	sizeRoll() expression
+			//	sizeRoll() expression
 				newFrml = frml.replace(frml.at(9), number.toString());
 				chkSZRL = true;
 			}			
@@ -184,7 +180,7 @@ function collectLikeRolls(s, a) {
 			rslt = foundry.utils.setProperty(current, ATTR_FRML, newFrml);
 			//	Set new <._number> of dice on first index
 			if (!chkSZRL) {
-				// <
+			// <
 				rslt = foundry.utils.setProperty(current, ATTR_TRMZ_NMBR, number);
 			}
 /*
@@ -210,7 +206,7 @@ function collectLikeRolls(s, a) {
 				})
 			);	//, rollData: current} ));
 */			
-			promise.push(current.evaluate({ formula: newFrml }));
+			collectLikeRolls.push(current.evaluate({ formula: newFrml }));
 			//	Now delete the other copies
 			let tbr = indices.filter(f => f !== i);
 			for (let t of tbr) {
@@ -218,11 +214,19 @@ function collectLikeRolls(s, a) {
 			}			
 		}
 	}
-	return promise;
+	return collectLikeRolls;
 }
 
-function getMatchingIndices(item, index) {
-	if (item[ATTR_FRML] === frml) {
+/**
+*	Destructive function that populates two global variable arrays, <indicies>
+* 	and <fltrd> with data matching the provided target.
+*	@param  {object}  item - [ItemPF].
+*	@param  {number}  index - the current record index.
+*	@param  {string}  f - target "formula" to match.
+*	@returns  void.
+*/
+function getMatchingIndices(item, index, f) {
+	if (item[ATTR_FRML] === f) {
 		indices.push(index);
 		fltrd.push(item);
 	}
@@ -230,11 +234,12 @@ function getMatchingIndices(item, index) {
 }
 
 function getPropertySum(a, attr) {
-	let sum = 0;
+	let getPropertySum = Number();
 	for (const me of a) {
-		sum += foundry.utils.getProperty(me, attr);
+		sum += foundry.utils.getProperty(getPropertySum, attr);
 	}
-	return sum;
+	//	Consider using .reduce()
+	return getPropertySum;
 }
 
 function getDamageRollData(r) {
