@@ -8,18 +8,23 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 *	from the "Roll Bonuses" module or anything other than default system.
 */
 	const ATTR_CHAT_ATK = "chatAttacks";
+	const ATTR_CRT_DMG = "critDamage";
+	const ATTR_CRT_HLF = "critDamage.half";
+	const ATTR_CRT_TOT = "critDamage.total";
+	const ATTR_DATA = "data";
 	const ATTR_DMG_TOT = "damage.total";
-	const ATTR_CRITDMG_TOT = "critDamage.total";
-	const ATTR_CRITDMG_HLF = "critDamage.half";
-	const ATTR_CRIT_DMG = "critDamage";
-	const ATTR_ROLLS = "rolls";
-	const ATTR_FRML = "_formula";
-	const ATTR_FLVR = "flavor";
-	const ATTR_SMPL = "simplify";
+	const ATTR_EVAL = "_evaluated";
 	const ATTR_EXPR = "expression";
+	const ATTR_FLVR = "flavor";
+	const ATTR_FRML = "_formula";
+	const ATTR_OPTS = "options";
+	const ATTR_OPT_DTP = "options.damageType";
+	const ATTR_OPT_TYP = "options.type";
+	const ATTR_ROLLS = "rolls";
+	const ATTR_SMPL = "simplify";
+	const ATTR_TOT = "_total";
 	const ATTR_TRMS = "terms";
 	const ATTR_TRMZ = "terms.0";
-	const ATTR_EVAL = "_evaluated";
 	const ATTR_TRMZ_EVAL = "terms.0._evaluated";
 	const ATTR_TRMZ_TOT = "terms.0.total";
 	const ATTR_TRMZ_RSLT = "terms.0.results.0.result";
@@ -28,11 +33,6 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_TRMZ_SMP = "terms.0.simplify";
 	const ATTR_TRMZ_FLV = "terms.0.options.flavor";
 	const ATTR_TRMZ_CLS = "terms.0.constructor.name";
-	const ATTR_TOT = "_total";
-	const ATTR_DATA = "data";
-	const ATTR_OPTS = "options";
-	const ATTR_OPT_TYP = "options.type";
-	const ATTR_OPT_DMGTYP = "options.damageType";
 
 //	const RGX_SZRL = /(sizeRoll\(([^)]+)\)(?:\[([^\]]+)\])?)/i;
 //	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
@@ -46,7 +46,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	if (_DEBUG) debugger
 	
 	for (let s of srcs) {
-		rolls = s[ATTR_CRIT_DMG][ATTR_ROLLS];
+		rolls = s[ATTR_CRT_DMG][ATTR_ROLLS];
 		if (!rolls.length) continue;
 		sum = await foundry.utils.getProperty(s, ATTR_DMG_TOT);
 		for (let i = 0; i < rolls.length; i++) {
@@ -129,7 +129,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 		let critDmg = await getPropertySum(rolls, ATTR_TOT);
 		let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
 		sum = critDmg + dmgTot;
-		rslt = await foundry.utils.setProperty(s, ATTR_CRITDMG_TOT, sum);
+		rslt = await foundry.utils.setProperty(s, ATTR_CRT_TOT, sum);
 		if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 	}
 return
