@@ -1,4 +1,4 @@
-const _VERSION = '0.4.2';
+const _VERSION = '0.4.3';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -165,7 +165,7 @@ function collectLikeRolls(s, a) {
 	//	step through each one and compare to next ones
 		current = a[i];
 		if (foundry.utils.isEmpty(current)) continue;
-		frml = pf1.utils.formula.simplify(current[ATTR_FRML]);
+		frml = current[ATTR_FRML];
 		indices = [];
 		fltrd = [];
 		rslt = getMatchingIndices(current, i, frml);
@@ -233,8 +233,8 @@ function collectLikeRolls(s, a) {
 */
 function getMatchingIndices(c, i, t) {
 	if (c[ATTR_FRML] === t) {
-		indices.push(index);
-		fltrd.push(item);
+		indices.push(i);
+		fltrd.push(c);
 	}
 	return;
 }
