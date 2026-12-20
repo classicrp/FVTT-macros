@@ -1,4 +1,4 @@
-const _VERSION = '0.4.0';
+const _VERSION = '0.4.2';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -138,7 +138,7 @@ return
 *	Take the rolls data and sort it so that any empty entries are pushed to 
 *	the end of the array.  Then walk the array backwards and push out those
 *	entries.
-*	@param  {array}  r - rolls() array.
+*	@param    {array}  r - rolls() array
 *	@returns  void.
 */
 function fixRolls(r) {
@@ -152,6 +152,12 @@ function fixRolls(r) {
 	return;
 }
 
+/**
+*
+*	@param    {object}  s - A [ChatAttack] instance
+*	@param	  {array}   a - An array of [DamageRoll] instances
+*	@returns  {array}   this - evaluated rolls of like dice
+*/
 function collectLikeRolls(s, a) {
 	let sum = Number(), current, collectLikeRolls = Array();
 	if (_DEBUG) debugger
@@ -162,7 +168,7 @@ function collectLikeRolls(s, a) {
 		frml = pf1.utils.formula.simplify(current[ATTR_FRML]);
 		indices = [];
 		fltrd = [];
-		rslt = getMatchingIndices(item, index, a);
+		rslt = getMatchingIndices(current, i, frml);
 		let number = fltrd.length;
 		if (fltrd && number !== 0) {
 		//	We have multiples of current index
@@ -220,13 +226,13 @@ function collectLikeRolls(s, a) {
 /**
 *	Destructive function that populates two global variable arrays, <indicies>
 * 	and <fltrd> with data matching the provided target.
-*	@param  {object}  item - [ItemPF].
-*	@param  {number}  index - the current record index.
-*	@param  {string}  f - target "formula" to match.
-*	@returns  void.
+*	@param    {object}  c - an instance of [DamageRoll]
+*	@param    {number}	i - the current record index
+*	@param    {string}  t - target "formula" to match
+*	@returns  void
 */
-function getMatchingIndices(item, index, f) {
-	if (item[ATTR_FRML] === f) {
+function getMatchingIndices(c, i, t) {
+	if (c[ATTR_FRML] === t) {
 		indices.push(index);
 		fltrd.push(item);
 	}
