@@ -1,4 +1,4 @@
-const _VERSION = '0.4.6';
+const _VERSION = '0.4.7';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -20,6 +20,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_OPTS = "options";
 	const ATTR_OPT_DTP = "options.damageType";
 	const ATTR_OPT_TYP = "options.type";
+	const ATTR_ROLL_TOT = "_total";
 	const ATTR_ROLLS = "rolls";
 	const ATTR_SMPL = "simplify";
 	const ATTR_TOT = "total";
@@ -94,7 +95,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				});
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 			}
-			await foundry.utils.setProperty(r, ATTR_TOT, tot);
+			await foundry.utils.setProperty(r, ATTR_ROLL_TOT, tot);
 			await foundry.utils.setProperty(r, ATTR_FRML, `${fltrd}[${flvr}]`);
 			length = r[ATTR_TRMS].length;
 			for (let n = length; n !== 1; n--) {
