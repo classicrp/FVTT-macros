@@ -1,4 +1,4 @@
-const _VERSION = '0.4.3';
+const _VERSION = '0.4.6';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -22,7 +22,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_OPT_TYP = "options.type";
 	const ATTR_ROLLS = "rolls";
 	const ATTR_SMPL = "simplify";
-	const ATTR_TOT = "_total";
+	const ATTR_TOT = "total";
 	const ATTR_TRMS = "terms";
 	const ATTR_TRMZ = "terms.0";
 	const ATTR_TRMZ_EVAL = "terms.0._evaluated";
@@ -37,7 +37,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 //	const RGX_SZRL = /(sizeRoll\(([^)]+)\)(?:\[([^\]]+)\])?)/i;
 //	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
 
-	let expr, fltrd, frml, flvr, rolls, rslt, sum, type;
+	let expr, fltrd, frml, flvr, rolls, rslt, num, sum, type;
+	let norm = Number(), crit = Number();
 	let indices = Array();
 	let chkSZRL = Boolean();
 	let srcs = await foundry.utils.getProperty(shared, ATTR_CHAT_ATK);
@@ -46,9 +47,10 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	if (_DEBUG) debugger
 	
 	for (let s of srcs) {
+		num = await foundry.utils.getProperty(s, ATTR_DMG_TOT) || 0;
+		if (num) norm += num;
 		rolls = s[ATTR_CRT_DMG][ATTR_ROLLS];
 		if (!rolls.length) continue;
-		sum = await foundry.utils.getProperty(s, ATTR_DMG_TOT);
 		for (let i = 0; i < rolls.length; i++) {
 			fltrd = String();
 			let rolled = 0, length = 0, r = rolls[i];
@@ -71,7 +73,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				continue;
 			}
 
-			const tot = foundry.utils.getProperty(r, ATTR_TRMZ_TOT);
+			const tot = foundry.utils.getProperty(r, ATTR_TRMZ_TOT) || 0;
+			if (tot) crit += tot;
 
 			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) !== "Die") {
 			//	See if terms[0] is not class [Die]
@@ -125,10 +128,10 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			}
 		}
 		if (_VERBOSE) console.log("After:", rolls);
-		await fixRolls(rolls);
-		let critDmg = await getPropertySum(rolls, ATTR_TOT);
-		let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
-		sum = critDmg + dmgTot;
+//		await fixRolls(rolls);
+//		let critDmg = await getPropertySum(rolls, ATTR_TOT);
+//		let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
+		sum = norm + crit;
 		rslt = await foundry.utils.setProperty(s, ATTR_CRT_TOT, sum);
 		if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 	}
@@ -156,7 +159,7 @@ function fixRolls(r) {
 *
 *	@param    {object}  s - A [ChatAttack] instance
 *	@param	  {array}   a - An array of [DamageRoll] instances
-*	@returns  {array}   this - evaluated rolls of like dice
+*	@returns  {array}   evaluated rolls of like dice
 */
 function collectLikeRolls(s, a) {
 	let sum = Number(), current, collectLikeRolls = Array();
@@ -242,7 +245,7 @@ function getMatchingIndices(c, i, t) {
 function getPropertySum(a, attr) {
 	let getPropertySum = Number();
 	for (const me of a) {
-		sum += foundry.utils.getProperty(getPropertySum, attr);
+		sum += foundry.utils.getProperty(me, attr);
 	}
 	//	Consider using .reduce()
 	return getPropertySum;
