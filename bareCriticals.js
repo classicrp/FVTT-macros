@@ -1,4 +1,4 @@
-const _VERSION = '0.4.12';
+const _VERSION = '0.4.13';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -169,16 +169,28 @@ function fixRolls(r) {
 
 /**
 *
-*	@param    {object}  s - A [ChatAttack] instance
 *	@param	  {array}   a - An array of [DamageRoll] instances
-*	@param	  {string}  t - target formula
+*	@param	  {number}  i - starting index
+*	@param	  {string}  f - roll formula (optional)
 *	@returns  {array}   evaluated rolls of like dice
 */
-function collectLikeRolls(s, a) {
+function collectLikeRolls(a, i, f) {
 	const collectLikeRolls = Array();
-	
+	let frml = String();
 	if (_DEBUG) debugger
+	if (!foundry.utils.isEmpty(a)) {
+	//	process the [DamageRoll]
+		frml = a[i][ATTR_FRML];
+		if (typeof f === undefined) {
+		//	first entry into array, no target formula
+			collectLikeRolls.push(frml);
+		} else if (frml === f) {
+		//	current formula matches target, add it to array
+			collectLikeRolls.push(frml);
+		}
+	}
 		
+/*
 	for (let i = 0; i < a.length; i++) {
 	//	step through each one and compare to next ones
 		if (foundry.utils.isEmpty(a[i])) continue;
@@ -186,7 +198,7 @@ function collectLikeRolls(s, a) {
 		//	current formula equals target
 			collectLikeRolls.push(a[i][ATTR_FRML]);
 		}
-/*
+
 		formula
 //		indices = [];
 //		fltrd = [];
@@ -242,7 +254,6 @@ function collectLikeRolls(s, a) {
 			}			
 		}
 */
-	}
 	return collectLikeRolls;
 }
 
