@@ -1,4 +1,4 @@
-const _VERSION = '0.4.13';
+const _VERSION = '0.4.15';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -175,7 +175,7 @@ function fixRolls(r) {
 *	@returns  {array}   evaluated rolls of like dice
 */
 function collectLikeRolls(a, i, f) {
-	const collectLikeRolls = Array();
+	const result = Array();
 	let frml = String();
 	if (_DEBUG) debugger
 	if (!foundry.utils.isEmpty(a)) {
@@ -183,10 +183,16 @@ function collectLikeRolls(a, i, f) {
 		frml = a[i][ATTR_FRML];
 		if (typeof f === "undefined") {
 		//	first entry into array, no target formula
-			collectLikeRolls.push(frml);
+			result.push(frml);
 		} else if (frml === f) {
 		//	current formula matches target, add it to array
-			collectLikeRolls.push(frml);
+			result.push(frml);
+		}
+		if (i < a.length) {
+		//	more records to check	
+			i++;
+			let rslt = collectLikeRolls(a, i, frml);
+			if (rslt) result.append(rslt);
 		}
 	}
 		
@@ -254,7 +260,7 @@ function collectLikeRolls(a, i, f) {
 			}			
 		}
 */
-	return collectLikeRolls;
+	return result;
 }
 
 /**
