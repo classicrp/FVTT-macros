@@ -1,4 +1,4 @@
-const _VERSION = "0.4.24";
+const _VERSION = "0.4.25";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -169,33 +169,41 @@ function fixRolls(r) {
 
 /**
 *
-*	@param	  {array}   a - An array of [DamageRoll] instances
-*	@param	  {number}  i - starting index
-*	@param	  {string}  f - roll formula (optional)
+*	@param	  {array}   rolls		An array of [DamageRoll] instances
+*	@param	  {number}  idx 		Starting index
+*	@param	  {string}  formula		target formula (optional)
+*	@param	  {array}  	working 	working formula array (optional)
 *	@returns  {array}   evaluated rolls of like dice
 */
-function collectLikeRolls(a, i, f) {
-	const result = Array();
+function collectLikeRolls(rolls, idx, formula, working) {
+	let result = Array();
 	let frml = String();
-	if (!foundry.utils.isEmpty(a)) {
+	if (!foundry.utils.isEmpty(rolls)) {
 	//	process the [DamageRoll]
-		frml = a[i][ATTR_FRML];
-		if (typeof f === "undefined") {
-		//	first entry into array, no target formula
-			result.push(frml);
-		} else if (frml === f) {
-		//	current formula matches target, add it to array
+		if (typeof w !== "undefined") {
+		//	use the working array
+			result = w;
+		}
+		
+		//	get the current index formula
+		frml = rolls[idx][ATTR_FRML];
+		
+		if (typeof formula === "undefined" || formula === frml) {
+		//	first entry into array, without a target formula OR
+		//	current formula matches target formula
 			result.push(frml);
 		}
+		
 		let rslt = Array();
-		while (i < a.length - 1) {
+		
+		while (idx < rolls.length - 1) {
 		//	more records to check	
-			i++;
-			let tmp = collectLikeRolls(a, i, frml);
-			if (tmp.length) rslt.concat(tmp);
+			idx++;
+			let tmp = collectLikeRolls(rolls, idx, frml, result);
+			if (tmp.length) result.concat(tmp);
 		} 
 		if (_DEBUG) debugger;
-		if (rslt.length) result.concat(rslt);
+//		if (rslt.length) result.concat(rslt);
 	}
 		
 /*
