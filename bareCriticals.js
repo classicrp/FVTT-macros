@@ -1,4 +1,4 @@
-const _VERSION = "0.4.22";
+const _VERSION = "0.4.23";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -187,7 +187,7 @@ function collectLikeRolls(a, i, f) {
 		//	current formula matches target, add it to array
 			result.push(frml);
 		}
-		let rslt;
+		let rslt = Array();
 		while (i < a.length - 1) {
 		//	more records to check	
 			i++;
