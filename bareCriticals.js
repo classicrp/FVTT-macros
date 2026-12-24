@@ -48,7 +48,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	//  Capture the game version
 	const version = parseInt(game.system.version);
 
-	if (_DEBUG) debugger
+//	if (_DEBUG) debugger
 	
 	for (let s of srcs) {
 		num = await foundry.utils.getProperty(s, ATTR_DMG_TOT) || 0;
@@ -116,8 +116,10 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 		}
 		if (rolls.length > 1) {
 		//	Combine to a single roll if same "die" types
-			if (_DEBUG) debugger
 			rslt = await collectLikeRolls(rolls , 0);
+
+			if (_DEBUG) debugger
+
 			if (rslt.length > 0) {
 			//	Only do this section if rolls were combined
 				//	await reroll(rolls);
@@ -177,7 +179,7 @@ function fixRolls(r) {
 function collectLikeRolls(a, i, f) {
 	const result = Array();
 	let frml = String();
-	if (_DEBUG) debugger
+//	if (_DEBUG) debugger
 	if (!foundry.utils.isEmpty(a)) {
 	//	process the [DamageRoll]
 		frml = a[i][ATTR_FRML];
