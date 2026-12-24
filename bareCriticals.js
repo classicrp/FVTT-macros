@@ -1,4 +1,4 @@
-const _VERSION = '0.4.8';
+const _VERSION = '0.4.9';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -85,8 +85,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				let [nmbr, faces] = fltrd.split("d");
 				let nDie = Object();
 				//	Create [Die] and override
-				if (version < 14) {
-				//	v13 constructor
+				if (version < 12) {
+				//	PF1e v11.11 (on FVTT v13)
 					nDie = new Die({ 
 						options: {
 							flavor: flvr
@@ -100,7 +100,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 						_evaluated: true 
 					});
 				} else {
-				//	v14 constructor
+				//	PF1e v12+ (on FVTT v14)
 					nDie = new foundry.dice.terms.Die({
 						termData: {
 							options: {
