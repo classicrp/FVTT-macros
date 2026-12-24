@@ -117,7 +117,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 		if (rolls.length > 1) {
 		//	Combine to a single roll if same "die" types
 			if (_DEBUG) debugger
-			rslt = await collectLikeRolls(srcs, rolls);
+			rslt = await collectLikeRolls(rolls , 0);
 			if (rslt.length > 0) {
 			//	Only do this section if rolls were combined
 				//	await reroll(rolls);
