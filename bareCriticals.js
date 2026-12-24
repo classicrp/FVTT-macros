@@ -1,4 +1,4 @@
-const _VERSION = '0.4.9';
+const _VERSION = '0.4.10';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -84,37 +84,25 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			//	See if terms[0] is not class [Die]
 				let [nmbr, faces] = fltrd.split("d");
 				let nDie = Object();
+				const nDieData = {
+					options: {
+						flavor: flvr
+					}, 
+					number: parseInt(nmbr), 
+					faces: parseInt(faces), 
+					results: [{ 
+						result: tot, 
+						active: true 
+					}], 
+					_evaluated: true 					
+				};
 				//	Create [Die] and override
 				if (version < 12) {
 				//	PF1e v11.11 (on FVTT v13)
-					nDie = new Die({ 
-						options: {
-							flavor: flvr
-						}, 
-						number: parseInt(nmbr), 
-						faces: parseInt(faces), 
-						results: [{ 
-							result: tot, 
-							active: true 
-						}], 
-						_evaluated: true 
-					});
+					nDie = new Die(nDieData);
 				} else {
 				//	PF1e v12+ (on FVTT v14)
-					nDie = new foundry.dice.terms.Die({
-						termData: {
-							options: {
-								flavor: flvr
-							}, 
-							number: parseInt(nmbr), 
-							faces: parseInt(faces), 
-							results: [{ 
-								result: tot, 
-								active: true 
-							}], 
-							_evaluated: true 						
-						},
-					});
+					nDie = new foundry.dice.terms.Die(nDieData);
 				}
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 			}
