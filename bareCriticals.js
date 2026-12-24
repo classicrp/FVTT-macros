@@ -82,7 +82,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 
 			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) !== "Die") {
 			//	See if terms[0] is not class [Die]
-				let [num, faces] = fltrd.split("d");
+				let [nmbr, faces] = fltrd.split("d");
 				let nDie = Object();
 				//	Create [Die] and override
 				if (version < 14) {
@@ -91,7 +91,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 						options: {
 							flavor: flvr
 						}, 
-						number: parseInt(num), 
+						number: parseInt(nmbr), 
 						faces: parseInt(faces), 
 						results: [{ 
 							result: tot, 
@@ -101,12 +101,12 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 					});
 				} else {
 				//	v14 constructor
-					nDie = new Die(
+					nDie = new foundry.dice.terms.Die(
 						termData: {
 							options: {
 								flavor: flvr
 							}, 
-							number: parseInt(num), 
+							number: parseInt(nmbr), 
 							faces: parseInt(faces), 
 							results: [{ 
 								result: tot, 
@@ -114,7 +114,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 							}], 
 							_evaluated: true 						
 						},
-					): Die;
+					);
 				}
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 			}
