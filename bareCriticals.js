@@ -1,4 +1,4 @@
-const _VERSION = '0.4.16';
+const _VERSION = '0.4.17';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -192,7 +192,7 @@ function collectLikeRolls(a, i, f) {
 		//	more records to check	
 			i++;
 			let rslt = collectLikeRolls(a, i, frml);
-			if (rslt) result.append(rslt);
+			if (rslt) result.merge(rslt);
 		}
 	}
 		
