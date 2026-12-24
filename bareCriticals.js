@@ -1,4 +1,4 @@
-const _VERSION = '0.4.10';
+const _VERSION = '0.4.12';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -128,7 +128,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 					//	Make a new roll based on changes
 					//	.DamageRoll(e, t, s) where e = formula, t = data, s = options
 					let roll = await new pf1.dice.DamageRoll(
-						pf1.utils.formula.simplify(drd.formula), 
+						drd.formula, 
 						drd.data,
 						drd.options
 					).evaluate();
@@ -171,18 +171,25 @@ function fixRolls(r) {
 *
 *	@param    {object}  s - A [ChatAttack] instance
 *	@param	  {array}   a - An array of [DamageRoll] instances
+*	@param	  {string}  t - target formula
 *	@returns  {array}   evaluated rolls of like dice
 */
 function collectLikeRolls(s, a) {
-	let sum = Number(), current, collectLikeRolls = Array();
+	const collectLikeRolls = Array();
+	
 	if (_DEBUG) debugger
+		
 	for (let i = 0; i < a.length; i++) {
 	//	step through each one and compare to next ones
-		current = a[i];
-		if (foundry.utils.isEmpty(current)) continue;
-		frml = current[ATTR_FRML];
-		indices = [];
-		fltrd = [];
+		if (foundry.utils.isEmpty(a[i])) continue;
+		if (a[i][ATTR_FRML] === t) {
+		//	current formula equals target
+			collectLikeRolls.push(a[i][ATTR_FRML]);
+		}
+/*
+		formula
+//		indices = [];
+//		fltrd = [];
 		rslt = getMatchingIndices(current, i, frml);
 		let number = fltrd.length;
 		if (fltrd && number !== 0) {
@@ -204,7 +211,7 @@ function collectLikeRolls(s, a) {
 			// <
 				rslt = foundry.utils.setProperty(current, ATTR_TRMZ_NMBR, number);
 			}
-/*
+
 			//	Set combined dice rolls <.result> on first index
 			sum = getPropertySum(fltrd, ATTR_TRMZ_RSLT);
 			rslt = foundry.utils.setProperty(current, ATTR_TRMZ_RSLT, sum);
@@ -226,7 +233,7 @@ function collectLikeRolls(s, a) {
 					dataObject: current
 				})
 			);	//, rollData: current} ));
-*/			
+			
 			collectLikeRolls.push(current.evaluate({ formula: newFrml }));
 			//	Now delete the other copies
 			let tbr = indices.filter(f => f !== i);
@@ -234,6 +241,7 @@ function collectLikeRolls(s, a) {
 				delete a[t];
 			}			
 		}
+*/
 	}
 	return collectLikeRolls;
 }
