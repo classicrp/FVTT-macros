@@ -1,4 +1,4 @@
-const _VERSION = '0.4.7';
+const _VERSION = '0.4.8';
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -45,6 +45,9 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	let srcs = await foundry.utils.getProperty(shared, ATTR_CHAT_ATK);
 	result = Array();
 
+	//  Capture the game version
+	const version = parseInt(game.system.version);
+
 	if (_DEBUG) debugger
 	
 	for (let s of srcs) {
@@ -80,19 +83,39 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) !== "Die") {
 			//	See if terms[0] is not class [Die]
 				let [num, faces] = fltrd.split("d");
+				let nDie = Object();
 				//	Create [Die] and override
-				const nDie = new Die({ 
-					options: {
-						flavor: flvr
-					}, 
-					number: parseInt(num), 
-					faces: parseInt(faces), 
-					results: [{ 
-						result: tot, 
-						active: true 
-					}], 
-					_evaluated: true 
-				});
+				if (version < 14) {
+				//	v13 constructor
+					nDie = new Die({ 
+						options: {
+							flavor: flvr
+						}, 
+						number: parseInt(num), 
+						faces: parseInt(faces), 
+						results: [{ 
+							result: tot, 
+							active: true 
+						}], 
+						_evaluated: true 
+					});
+				} else {
+				//	v14 constructor
+					nDie = new Die(
+						termData: {
+							options: {
+								flavor: flvr
+							}, 
+							number: parseInt(num), 
+							faces: parseInt(faces), 
+							results: [{ 
+								result: tot, 
+								active: true 
+							}], 
+							_evaluated: true 						
+						},
+					): Die;
+				}
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 			}
 			await foundry.utils.setProperty(r, ATTR_ROLL_TOT, tot);
