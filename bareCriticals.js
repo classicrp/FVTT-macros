@@ -118,8 +118,6 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 		//	Combine to a single roll if same "die" types
 			rslt = await collectLikeRolls(rolls , 0);
 
-			if (_DEBUG) debugger
-
 			if (rslt.length > 0) {
 			//	Only do this section if rolls were combined
 				//	await reroll(rolls);
@@ -179,7 +177,6 @@ function fixRolls(r) {
 function collectLikeRolls(a, i, f) {
 	const result = Array();
 	let frml = String();
-//	if (_DEBUG) debugger
 	if (!foundry.utils.isEmpty(a)) {
 	//	process the [DamageRoll]
 		frml = a[i][ATTR_FRML];
@@ -197,6 +194,7 @@ function collectLikeRolls(a, i, f) {
 			let tmp = collectLikeRolls(a, i, frml);
 			if (tmp) rslt.push(tmp);
 		} 
+		if (_DEBUG) debugger;
 		if (rslt) result.concat(rslt);
 	}
 		
