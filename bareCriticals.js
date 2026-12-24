@@ -181,7 +181,7 @@ function collectLikeRolls(a, i, f) {
 	if (!foundry.utils.isEmpty(a)) {
 	//	process the [DamageRoll]
 		frml = a[i][ATTR_FRML];
-		if (typeof f === undefined) {
+		if (typeof f === "undefined") {
 		//	first entry into array, no target formula
 			collectLikeRolls.push(frml);
 		} else if (frml === f) {
