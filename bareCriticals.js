@@ -101,7 +101,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 					});
 				} else {
 				//	v14 constructor
-					nDie = new foundry.dice.terms.Die(
+					nDie = new foundry.dice.terms.Die({
 						termData: {
 							options: {
 								flavor: flvr
@@ -114,7 +114,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 							}], 
 							_evaluated: true 						
 						},
-					);
+					});
 				}
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 			}
