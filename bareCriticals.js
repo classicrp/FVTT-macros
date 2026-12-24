@@ -1,4 +1,4 @@
-const _VERSION = "0.4.25";
+const _VERSION = "0.4.26";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -171,11 +171,9 @@ function fixRolls(r) {
 *
 *	@param	  {array}   rolls		An array of [DamageRoll] instances
 *	@param	  {number}  idx 		Starting index
-*	@param	  {string}  formula		target formula (optional)
-*	@param	  {array}  	working 	working formula array (optional)
 *	@returns  {array}   evaluated rolls of like dice
 */
-function collectLikeRolls(rolls, idx, formula, working) {
+function collectLikeRolls(rolls, idx) {
 	let result = Array();
 	let frml = String();
 	if (!foundry.utils.isEmpty(rolls)) {
@@ -199,8 +197,7 @@ function collectLikeRolls(rolls, idx, formula, working) {
 		while (idx < rolls.length - 1) {
 		//	more records to check	
 			idx++;
-			let tmp = collectLikeRolls(rolls, idx, frml, result);
-			if (tmp.length) result.concat(tmp);
+			if (rolls[idx][ATTR_FRML] === frml) result.push(frml);
 		} 
 		if (_DEBUG) debugger;
 //		if (rslt.length) result.concat(rslt);
