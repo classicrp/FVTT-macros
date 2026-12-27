@@ -1,4 +1,4 @@
-const _VERSION = "0.5.1";
+const _VERSION = "0.5.2";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -110,8 +110,10 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				await foundry.utils.setProperty(rolls[0], ATTR_TRMZ, nDie);
 				//	Clear out the other matching rolls
 				for (let n = rolls.length; n !== 1; n--) {
-				//	remove all other "rolls"
-					await rolls.pop();
+				//	remove all other "normal rolls"
+					if (rolls[n].type === "normal") {
+						await rolls[n].pop();
+					}
 				}
 
 				if (_VERBOSE) console.log("Before:", rolls);
