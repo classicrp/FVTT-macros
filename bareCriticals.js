@@ -63,6 +63,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			if (type === "crit") {
 			//	A "crit" line specifically, keep as is
 				fltrd = r[ATTR_FRML];
+				let total = foundry.utils.getProperty(r, ATTR_TRMZ_TOT) || 0;
+				if (total) crit += total;
 				continue;
 
 			} else {
