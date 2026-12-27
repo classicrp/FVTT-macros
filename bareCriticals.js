@@ -1,4 +1,4 @@
-const _VERSION = "0.4.26";
+const _VERSION = "0.4.27";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -119,7 +119,14 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			rslt = await collectLikeRolls(rolls , 0);
 
 			if (rslt.length > 0) {
-			//	Only do this section if rolls were combined
+			//	Only do this section if multiple rolls exist
+				let tmp = rolls[0].terms[0].expression;
+				/**
+				*	set number of dice to array.length
+				*	DO STUFF
+				*
+				
+				*/
 				//	await reroll(rolls);
 				if (_VERBOSE) console.log("Before:", rolls);
 				for (let n = 0; n < rolls.length; n++) { 
