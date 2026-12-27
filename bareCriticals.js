@@ -1,4 +1,4 @@
-const _VERSION = "0.5.0";
+const _VERSION = "0.5.1";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -63,6 +63,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			if (type === "crit") {
 			//	A "crit" line specifically, keep as is
 				fltrd = r[ATTR_FRML];
+				continue;
 
 			} else {
 			//	Match <rolls> formula to only include die expression
