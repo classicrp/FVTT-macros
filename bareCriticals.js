@@ -1,4 +1,4 @@
-const _VERSION = "0.5.4";
+const _VERSION = "0.5.5";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -39,7 +39,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 //	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
 
 	let expr, fltrd, frml, flvr, rolls, rslt, num, sum, type;
-	let norm = Number(), crit = Number();
+	let norm = Number(), critRoll = Number(), critOther = Number();
 	let indices = Array();
 	let chkSZRL = Boolean();
 	let srcs = await foundry.utils.getProperty(shared, ATTR_CHAT_ATK);
@@ -64,7 +64,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			//	A "crit" line specifically, keep as is
 				fltrd = r[ATTR_FRML];
 				let total = foundry.utils.getProperty(r, ATTR_TRMZ_TOT) || 0;
-				if (total) crit += total;
+				if (total) critOther += total;
 				continue;
 
 			} else {
@@ -81,7 +81,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			}
 
 			const tot = foundry.utils.getProperty(r, ATTR_TRMZ_TOT) || 0;
-			if (tot) crit += tot;
+			if (tot) critRoll += tot;
 
 			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) !== "Die") {
 			//	See if terms[0] is not class [Die]
@@ -116,31 +116,14 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 						idx.push(n);
 					}
 				}
-/*
-				if (_VERBOSE) console.log("Before:", rolls);
-				for (let n = 0; n < rolls.length; n++) { 
-					if (foundry.utils.isEmpty(rolls[n])) continue;
-					const drd = await getDamageRollData(rolls[n]);
-					//	Make a new roll based on changes
-					//	.DamageRoll(e, t, s) where e = formula, t = data, s = options
-					let roll = await new pf1.dice.DamageRoll(
-						drd.formula, 
-						drd.data,
-						drd.options
-					).evaluate();
-					if (_VERBOSE) console.log("New Roll:", roll);
-					//	Update the whole roll
-					rslt = await delete rolls[n];
-					rslt = await rolls.push(roll);
-				}
-*/
+				console.log(idx);
 			}
 		}
 		if (_VERBOSE) console.log("After:", rolls);
 //		await fixRolls(rolls);
 //		let critDmg = await getPropertySum(rolls, ATTR_TOT);
 //		let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
-		sum = norm + crit;
+		sum = norm + critRoll + critOther;
 		rslt = await foundry.utils.setProperty(s, ATTR_CRT_TOT, sum);
 		if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 	}
@@ -196,74 +179,8 @@ function collectLikeRolls(rolls, idx) {
 			idx++;
 			if (rolls[idx][ATTR_FRML] === frml) result.push(frml);
 		} 
-		if (_DEBUG) debugger;
-//		if (rslt.length) result.concat(rslt);
+//		if (_DEBUG) debugger;
 	}
-		
-/*
-	for (let i = 0; i < a.length; i++) {
-	//	step through each one and compare to next ones
-		if (foundry.utils.isEmpty(a[i])) continue;
-		if (a[i][ATTR_FRML] === t) {
-		//	current formula equals target
-			collectLikeRolls.push(a[i][ATTR_FRML]);
-		}
-
-		formula
-//		indices = [];
-//		fltrd = [];
-		rslt = getMatchingIndices(current, i, frml);
-		let number = fltrd.length;
-		if (fltrd && number !== 0) {
-		//	We have multiples of current index
-			let newFrml = "";
-			if (frml.at(1) === "d") {
-			//	Die expression
-				newFrml = frml.replace(frml.at(0), number.toString());
-				chkSZRL = false;
-			} else if (frml.includes("sizeRoll")) {
-			//	sizeRoll() expression
-				newFrml = frml.replace(frml.at(9), number.toString());
-				chkSZRL = true;
-			}			
-			//	Set combined <._formula> on first index
-			rslt = foundry.utils.setProperty(current, ATTR_FRML, newFrml);
-			//	Set new <._number> of dice on first index
-			if (!chkSZRL) {
-			// <
-				rslt = foundry.utils.setProperty(current, ATTR_TRMZ_NMBR, number);
-			}
-
-			//	Set combined dice rolls <.result> on first index
-			sum = getPropertySum(fltrd, ATTR_TRMZ_RSLT);
-			rslt = foundry.utils.setProperty(current, ATTR_TRMZ_RSLT, sum);
-			
-			
-			//	Set combined dice rolls <._total> on first index
-			rslt = foundry.utils.setProperty(current, ATTR_TOT, sum);
-
-			//	Set <.terms.0.options.expression> to new dice expression on first index
-			let flv = foundry.utils.getProperty(current, ATTR_TRMZ_FLV);
-			let exprs = newFrml.replace(`[${flv}]`, "");
-			rslt = foundry.utils.setProperty(current, ATTR_TRMZ_EXP, exprs);
-			
-
-			//	Re-evaluate the current <roll>
-			result.push(pf1.dice.DamageRoll
-				.safeRoll({
-					formula: newFrml,
-					dataObject: current
-				})
-			);	//, rollData: current} ));
-			
-			collectLikeRolls.push(current.evaluate({ formula: newFrml }));
-			//	Now delete the other copies
-			let tbr = indices.filter(f => f !== i);
-			for (let t of tbr) {
-				delete a[t];
-			}			
-		}
-*/
 	return result;
 }
 
