@@ -1,4 +1,4 @@
-const _VERSION = "0.4.27";
+const _VERSION = "0.5.0";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -83,33 +83,12 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) !== "Die") {
 			//	See if terms[0] is not class [Die]
 				let [nmbr, faces] = fltrd.split("d");
-				let nDie = Object();
-				const nDieData = {
-					options: {
-						flavor: flvr
-					}, 
-					number: parseInt(nmbr), 
-					faces: parseInt(faces), 
-					results: [{ 
-						result: tot, 
-						active: true 
-					}], 
-					_evaluated: true 					
-				};
-				//	Create [Die] and override
-				if (version < 12) {
-				//	PF1e v11.11 (on FVTT v13)
-					nDie = new Die(nDieData);
-				} else {
-				//	PF1e v12+ (on FVTT v14)
-					nDie = new foundry.dice.terms.Die(nDieData);
-				}
+				const nDie = getNewDie(flvr, nmbr, faces, tot);
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 			}
 			await foundry.utils.setProperty(r, ATTR_ROLL_TOT, tot);
 			await foundry.utils.setProperty(r, ATTR_FRML, `${fltrd}[${flvr}]`);
-			length = r[ATTR_TRMS].length;
-			for (let n = length; n !== 1; n--) {
+			for (let n = r[ATTR_TRMS].length; n !== 1; n--) {
 			//	remove all <terms> not class [Die]
 				await r[ATTR_TRMS].pop();
 			}
@@ -121,13 +100,17 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			if (rslt.length > 0) {
 			//	Only do this section if multiple rolls exist
 				let tmp = rolls[0].terms[0].expression;
-				/**
-				*	set number of dice to array.length
-				*	DO STUFF
-				*
-				
-				*/
-				//	await reroll(rolls);
+				let [nmbr, faces] = tmp.split("d");
+				nmbr = rslt.length;
+				const nDie = getNewDie(flvr, nmbr, faces, crit);
+				//	Update the first Roll's [Die] to be the combined dice
+				await foundry.utils.setProperty(rolls[0], ATTR_TRMZ, nDie);
+				//	Clear out the other matching rolls
+				for (let n = rolls.length; n !== 1; n--) {
+				//	remove all other "rolls"
+					await rolls.pop();
+				}
+
 				if (_VERBOSE) console.log("Before:", rolls);
 				for (let n = 0; n < rolls.length; n++) { 
 					if (foundry.utils.isEmpty(rolls[n])) continue;
@@ -178,7 +161,7 @@ function fixRolls(r) {
 *
 *	@param	  {array}   rolls		An array of [DamageRoll] instances
 *	@param	  {number}  idx 		Starting index
-*	@returns  {array}   evaluated rolls of like dice
+*	@returns  {array}   			evaluated rolls of like dice
 */
 function collectLikeRolls(rolls, idx) {
 	let result = Array();
@@ -310,4 +293,37 @@ function getDamageRollData(r) {
 		options: foundry.utils.getProperty(r, ATTR_OPTS),
 		data: foundry.utils.getProperty(r, ATTR_DATA)
 	}
+}
+
+/**
+*	Creates the data for a new [Die] Object
+*	@param		{string}	flavor		Descriptive type of "roll"
+*	@param		{number}	number		Number of dice rolled
+*	@param		{number}	faces 		Size of dice rolled
+*	@param  	{number}	total		Sum total of all similar dice rolled
+*	@returns  	{object}  				The data protion of a new [Die]
+*/
+function getNewDie(flavor, number, faces, total) {
+	let result = {
+		options: {
+			flavor: flavor
+		}, 
+		number: parseInt(number), 
+		faces: parseInt(faces), 
+		results: [{ 
+			result: total, 
+			active: true 
+		}], 
+		_evaluated: true 					
+	};
+	//	Create [Die] and override
+	let nDie = Object();
+	if (parseInt(game.system.version) < 12) {
+	//	PF1e v11.11 (on FVTT v13)
+		nDie = new Die(result);
+	} else {
+	//	PF1e v12+ (on FVTT v14)
+		nDie = new foundry.dice.terms.Die(result);
+	}
+	return nDie;
 }
