@@ -1,4 +1,4 @@
-const _VERSION = "0.5.6";
+const _VERSION = "0.5.7";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -108,6 +108,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				const nDie = getNewDie(flvr, nmbr, faces, critRoll);
 				//	Update the first Roll's [Die] to be the combined dice
 				await foundry.utils.setProperty(rolls[0], ATTR_TRMZ, nDie);
+				await foundry.utils.setProperty(rolls[0], ATTR_ROLL_TOT, tot);
+				await foundry.utils.setProperty(rolls[0], ATTR_FRML, `${fltrd}[${flvr}]`);
 				//	Clear out the other matching rolls
 				let idx = Array()
 				for (let n = rolls.length - 1; n !== 0; n--) {
@@ -116,7 +118,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 						idx.push(n);
 					}
 				}
-				console.log(idx);
+				console.log("Ones to be remove", idx);
 			}
 		}
 		if (_VERBOSE) console.log("After:", rolls);
