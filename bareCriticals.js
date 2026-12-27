@@ -1,4 +1,4 @@
-const _VERSION = "0.5.2";
+const _VERSION = "0.5.3";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -109,7 +109,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				//	Update the first Roll's [Die] to be the combined dice
 				await foundry.utils.setProperty(rolls[0], ATTR_TRMZ, nDie);
 				//	Clear out the other matching rolls
-				for (let n = rolls.length; n !== 1; n--) {
+				for (let n = rolls.length - 1; n !== 0; n--) {
 				//	remove all other "normal rolls"
 					if (rolls[n].type === "normal") {
 						await rolls[n].pop();
