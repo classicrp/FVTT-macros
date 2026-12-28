@@ -1,4 +1,4 @@
-const _VERSION = "0.5.8";
+const _VERSION = "0.5.9";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -39,7 +39,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 //	const RGX_ROLL = /\b(?:\d+d\d+|\d+)/i	// \[Roll\]/i;
 
 	let expr, fltrd, frml, flvr, rolls, rslt, num, sum, type;
-	let norm = Number(), critRoll = Number(), critOther = Number();
+	let normRoll = Number(), critRoll = Number(), critOther = Number();
 	let indices = Array();
 	let chkSZRL = Boolean();
 	let srcs = await foundry.utils.getProperty(shared, ATTR_CHAT_ATK);
@@ -52,7 +52,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	
 	for (let s of srcs) {
 		num = await foundry.utils.getProperty(s, ATTR_DMG_TOT) || 0;
-		if (num) norm += num;
+		if (num) normRoll += num;
 		rolls = s[ATTR_CRT_DMG][ATTR_ROLLS];
 		if (!rolls.length) continue;
 		for (let i = 0; i < rolls.length; i++) {
@@ -124,7 +124,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 //		await fixRolls(rolls);
 //		let critDmg = await getPropertySum(rolls, ATTR_TOT);
 //		let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
-		sum = norm + critRoll + critOther;
+		sum = normRoll + critRoll + critOther;
 		rslt = await foundry.utils.setProperty(s, ATTR_CRT_TOT, sum);
 		if (_VERBOSE) console.log("Fixed and Updated:", rolls);
 	}
