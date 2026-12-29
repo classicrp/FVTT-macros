@@ -1,4 +1,4 @@
-const _VERSION = "0.5.13";
+const _VERSION = "0.5.14";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -107,7 +107,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				const nDie = getNewDie(flvr, nmbr, faces, critRoll);
 				//	Update the first Roll's [Die] to be the combined dice
 				await foundry.utils.setProperty(rolls[0], ATTR_TRMZ, nDie);
-				await foundry.utils.setProperty(rolls[0], ATTR_ROLL_TOT, tot);
+				await foundry.utils.setProperty(rolls[0], ATTR_ROLL_TOT, critRoll);
 				await foundry.utils.setProperty(rolls[0], ATTR_FRML, `${fltrd}[${flvr}]`);
 				//	Clear out the other matching rolls
 				let idx = Array()
