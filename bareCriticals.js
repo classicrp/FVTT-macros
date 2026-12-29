@@ -1,4 +1,4 @@
-const _VERSION = "0.5.12";
+const _VERSION = "0.5.13";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -242,9 +242,9 @@ function getNewDie(flavor, number, faces, total) {
 			result: total, 
 			active: true 
 		}], 
-		_evaluated: true,
-		maxResult: (diceNumber * diceSize),
-		minresult: diceNumber
+		_evaluated: true
+//		maxResult: (diceNumber * diceSize),
+//		minresult: diceNumber
 	};
 	//	Create [Die] and override
 	let nDie = Object();
