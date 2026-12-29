@@ -1,4 +1,4 @@
-const _VERSION = "0.5.14";
+const _VERSION = "0.5.15";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -113,7 +113,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				let idx = Array()
 				for (let n = rolls.length - 1; n !== 0; n--) {
 				//	keep track of "normal rolls" for removal
-					if (rolls[n].type === "normal") {
+					if (rolls[n].options.type === "normal") {
 						idx.push(n);
 					}
 				}
