@@ -1,4 +1,4 @@
-const _VERSION = "0.5.10";
+const _VERSION = "0.5.11";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -229,6 +229,7 @@ function getDamageRollData(r) {
 *	@returns  	{object}  				The data protion of a new [Die]
 */
 function getNewDie(flavor, number, faces, total) {
+	if (_DEBUG) debugger
 	let result = {
 		minValue: number,
 		options: {
