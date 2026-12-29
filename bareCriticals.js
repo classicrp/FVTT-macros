@@ -1,4 +1,4 @@
-const _VERSION = "0.5.9";
+const _VERSION = "0.5.10";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -230,6 +230,7 @@ function getDamageRollData(r) {
 */
 function getNewDie(flavor, number, faces, total) {
 	let result = {
+		minValue: number,
 		options: {
 			flavor: flavor
 		}, 
@@ -239,7 +240,9 @@ function getNewDie(flavor, number, faces, total) {
 			result: total, 
 			active: true 
 		}], 
-		_evaluated: true 					
+		_evaluated: true,
+		maxResult: (number * faces),
+		minresult: number
 	};
 	//	Create [Die] and override
 	let nDie = Object();
