@@ -1,4 +1,4 @@
-const _VERSION = "0.5.15";
+const _VERSION = "0.6.0";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -95,6 +95,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				await r[ATTR_TRMS].pop();
 			}
 		}
+/*
 		if (rolls.length > 1) {
 		//	Combine to a single roll if same "die" types
 			rslt = await collectLikeRolls(rolls , 0);
@@ -124,6 +125,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 //		await fixRolls(rolls);
 //		let critDmg = await getPropertySum(rolls, ATTR_TOT);
 //		let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
+*/
 		sum = normRoll + critRoll + critOther;
 		rslt = await foundry.utils.setProperty(s, ATTR_CRT_TOT, sum);
 		if (_VERBOSE) console.log("Fixed and Updated:", rolls);
