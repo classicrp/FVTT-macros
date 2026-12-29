@@ -1,4 +1,4 @@
-const _VERSION = "0.5.11";
+const _VERSION = "0.5.12";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -221,29 +221,30 @@ function getDamageRollData(r) {
 }
 
 /**
-*	Creates the data for a new [Die] Object
+*	Creates a new class [Die] instance
 *	@param		{string}	flavor		Descriptive type of "roll"
 *	@param		{number}	number		Number of dice rolled
 *	@param		{number}	faces 		Size of dice rolled
 *	@param  	{number}	total		Sum total of all similar dice rolled
-*	@returns  	{object}  				The data protion of a new [Die]
+*	@returns  	{object}  				A new [Die] instance
 */
 function getNewDie(flavor, number, faces, total) {
 	if (_DEBUG) debugger
+	const diceNumber = parseInt(number), diceSize = parseInt(faces);
 	let result = {
-		minValue: number,
+		minValue: diceNumber,
 		options: {
 			flavor: flavor
 		}, 
-		number: parseInt(number), 
-		faces: parseInt(faces), 
+		number: diceNumber, 
+		faces: diceSize, 
 		results: [{ 
 			result: total, 
 			active: true 
 		}], 
 		_evaluated: true,
-		maxResult: (number * faces),
-		minresult: number
+		maxResult: (diceNumber * diceSize),
+		minresult: diceNumber
 	};
 	//	Create [Die] and override
 	let nDie = Object();
