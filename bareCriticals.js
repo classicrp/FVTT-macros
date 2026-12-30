@@ -1,4 +1,4 @@
-const _VERSION = "0.6.7";
+const _VERSION = "0.6.8";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -120,6 +120,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				await r[ATTR_TRMS].pop();
 			}
 		}
+		await fixRolls(rolls);
 		sum = normRoll + critRoll + critOther;
 		rslt = await foundry.utils.setProperty(s, ATTR_CRT_TOT, sum);
 		if (_VERBOSE) console.log("Fixed and Updated:", rolls);
