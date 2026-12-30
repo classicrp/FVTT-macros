@@ -1,4 +1,4 @@
-const _VERSION = "0.6.0";
+const _VERSION = "0.6.1";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -232,6 +232,7 @@ function getDamageRollData(r) {
 */
 function getNewDie(flavor, number, faces, total) {
 	if (_DEBUG) debugger
+	if (!faces) return null;
 	const diceNumber = parseInt(number), diceSize = parseInt(faces);
 	let result = {
 		minValue: diceNumber,
