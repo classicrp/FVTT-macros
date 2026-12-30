@@ -1,4 +1,4 @@
-const _VERSION = "0.6.8";
+const _VERSION = "0.6.9";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -137,7 +137,7 @@ return
 */
 function fixRolls(r) {
 	r.sort();
-	for (let n = 0; n < r.length; n++) {
+	for (let n = r.length - 1; n >= 0; n--) {
 		if (foundry.utils.isEmpty(r[n])) {
 			// delete it
 			r.pop();
