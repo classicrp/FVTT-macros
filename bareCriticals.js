@@ -1,4 +1,4 @@
-const _VERSION = "0.6.6";
+const _VERSION = "0.6.7";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -22,6 +22,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_OPT_TYP = "options.type";
 	const ATTR_ROLL_TOT = "_total";
 	const ATTR_ROLLS = "rolls";
+	const ATTR_SMP_FRM = "simplifiedFormula";
 	const ATTR_SMPL = "simplify";
 	const ATTR_TOT = "total";
 	const ATTR_TRMS = "terms";
@@ -32,7 +33,6 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_TRMZ_NMBR = "terms.0._number";
 	const ATTR_TRMZ_EXP = "terms.0.expression";
 	const ATTR_TRMZ_SMP = "terms.0.simplify";
-	const ATTR_TRMZ_SMP_FRM = "terms.0.simplifiedFormula";
 	const ATTR_TRMZ_FLV = "terms.0.options.flavor";
 	const ATTR_TRMZ_CLS = "terms.0.constructor.name";
 
@@ -73,7 +73,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				switch(foundry.utils.getProperty(r, ATTR_TRMZ_CLS)) {
 					case "ParentheticalTerm":
 					//	i.e.'(2 + 2 * floor((10 - 4) / 4))'
-						fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP_FRM);
+						fltrd = foundry.utils.getProperty(r, ATTR_SMP_FRM);
 						break;
 					case "NumericTerm":
 					//
