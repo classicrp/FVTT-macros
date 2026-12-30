@@ -1,4 +1,4 @@
-const _VERSION = "0.6.2";
+const _VERSION = "0.6.4";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -48,7 +48,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	//  Capture the game version
 	const version = parseInt(game.system.version);
 
-//	if (_DEBUG) debugger
+	if (_DEBUG) debugger
 	
 	for (let s of srcs) {
 		num = await foundry.utils.getProperty(s, ATTR_DMG_TOT) || 0;
@@ -71,9 +71,13 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				flvr = foundry.utils.getProperty(r, ATTR_TRMZ_FLV) || "Roll";
 				fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP) 
 					|| foundry.utils.getProperty(r, ATTR_TRMZ_EXP);
+				if (!fltrd.includes("d")) {
+				//	This is not a "dice" expression, clear it
+					fltrd = String();
+				}
 			}
 			
-			if (fltrd === String()) {
+			if (fltrd === "") {
 			//	No damage is present, remove from output
 				await delete rolls[i];
 				continue;
@@ -86,7 +90,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			//	See if terms[0] is class [FunctionTerm] i.e. sizeRoll()
 				let [nmbr, faces] = fltrd.split("d");
 				const nDie = getNewDie(flvr, nmbr, faces, tot);
-				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
+				if (nDie) await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
 			}
 			await foundry.utils.setProperty(r, ATTR_ROLL_TOT, tot);
 			await foundry.utils.setProperty(r, ATTR_FRML, `${fltrd}[${flvr}]`);
@@ -95,37 +99,6 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				await r[ATTR_TRMS].pop();
 			}
 		}
-/*
-		if (rolls.length > 1) {
-		//	Combine to a single roll if same "die" types
-			rslt = await collectLikeRolls(rolls , 0);
-
-			if (rslt.length > 0) {
-			//	Only do this section if multiple rolls exist
-				let tmp = rolls[0].terms[0].expression;
-				let [nmbr, faces] = tmp.split("d");
-				nmbr = rslt.length;
-				const nDie = getNewDie(flvr, nmbr, faces, critRoll);
-				//	Update the first Roll's [Die] to be the combined dice
-				await foundry.utils.setProperty(rolls[0], ATTR_TRMZ, nDie);
-				await foundry.utils.setProperty(rolls[0], ATTR_ROLL_TOT, critRoll);
-				await foundry.utils.setProperty(rolls[0], ATTR_FRML, `${fltrd}[${flvr}]`);
-				//	Clear out the other matching rolls
-				let idx = Array()
-				for (let n = rolls.length - 1; n !== 0; n--) {
-				//	keep track of "normal rolls" for removal
-					if (rolls[n].options.type === "normal") {
-						idx.push(n);
-					}
-				}
-				console.log("Ones to be remove", idx);
-			}
-		}
-		if (_VERBOSE) console.log("After:", rolls);
-//		await fixRolls(rolls);
-//		let critDmg = await getPropertySum(rolls, ATTR_TOT);
-//		let dmgTot = foundry.utils.getProperty(s, ATTR_DMG_TOT);
-*/
 		sum = normRoll + critRoll + critOther;
 		rslt = await foundry.utils.setProperty(s, ATTR_CRT_TOT, sum);
 		if (_VERBOSE) console.log("Fixed and Updated:", rolls);
