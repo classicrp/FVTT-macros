@@ -48,8 +48,6 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 
 	//  Capture the game version
 	const version = parseInt(game.system.version);
-
-	if (_DEBUG) debugger
 	
 	for (let s of srcs) {
 		num = await foundry.utils.getProperty(s, ATTR_DMG_TOT) || 0;
@@ -120,6 +118,9 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 				await r[ATTR_TRMS].pop();
 			}
 		}
+
+if (_DEBUG) debugger
+
 		await fixRolls(rolls);
 		sum = normRoll + critRoll + critOther;
 		rslt = await foundry.utils.setProperty(s, ATTR_CRT_TOT, sum);
