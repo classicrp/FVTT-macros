@@ -1,4 +1,4 @@
-const _VERSION = "0.6.5";
+const _VERSION = "0.6.6";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -58,7 +58,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 		if (!rolls.length) continue;
 		for (let i = 0; i < rolls.length; i++) {
 			fltrd = String();
-			let rolled = 0, length = 0, r = rolls[i];
+			let rolled = 0, length = 0, r = rolls[i], cls = String();
 			type = foundry.utils.getProperty(r, ATTR_OPT_TYP);
 
 			if (type === "crit") {
@@ -70,9 +70,27 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			} else {
 			//	Match <rolls> formula to only include die expression
 				flvr = foundry.utils.getProperty(r, ATTR_TRMZ_FLV) || "Roll";
-				fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP_FRM)
-					|| foundry.utils.getProperty(r, ATTR_TRMZ_SMP) 
-					|| foundry.utils.getProperty(r, ATTR_TRMZ_EXP);
+				switch(foundry.utils.getProperty(r, ATTR_TRMZ_CLS)) {
+					case "ParentheticalTerm":
+					//	i.e.'(2 + 2 * floor((10 - 4) / 4))'
+						fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP_FRM);
+						break;
+					case "NumericTerm":
+					//
+						fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_EXP);
+						break;
+					case "Die":
+					//	a simple die expression
+						fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_EXP);
+						break;
+					case "FunctionTerm":
+					//	i.e. sizeRoll(1, 4, 4)
+						fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP);
+						break;
+					default:
+					//	fltrd = ""
+				}
+						
 				if (!fltrd.includes("d")) {
 				//	This is not a "dice" expression, clear it
 					fltrd = String();
@@ -89,7 +107,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			if (tot) critRoll += tot;
 
 			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) === "FunctionTerm") {
-			//	See if terms[0] is class [FunctionTerm] i.e. sizeRoll()
+			//	If terms[0] is class [FunctionTerm] i.e. sizeRoll(), then convert
+			//	it to class [Die]
 				let [nmbr, faces] = fltrd.split("d");
 				const nDie = getNewDie(flvr, nmbr, faces, tot);
 				if (nDie) await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
