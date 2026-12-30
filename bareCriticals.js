@@ -1,4 +1,4 @@
-const _VERSION = "0.6.1";
+const _VERSION = "0.6.2";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -82,8 +82,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			const tot = foundry.utils.getProperty(r, ATTR_TRMZ_TOT) || 0;
 			if (tot) critRoll += tot;
 
-			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) !== "Die") {
-			//	See if terms[0] is not class [Die]
+			if (foundry.utils.getProperty(r, ATTR_TRMZ_CLS) === "FunctionTerm") {
+			//	See if terms[0] is class [FunctionTerm] i.e. sizeRoll()
 				let [nmbr, faces] = fltrd.split("d");
 				const nDie = getNewDie(flvr, nmbr, faces, tot);
 				await foundry.utils.setProperty(r, ATTR_TRMZ, nDie);
