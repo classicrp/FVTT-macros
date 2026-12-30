@@ -1,4 +1,4 @@
-const _VERSION = "0.6.4";
+const _VERSION = "0.6.5";
 const _VERBOSE = true;
 const _DEBUG = true;
 const _HEAD = `Macro.bareCriticals(${_VERSION})`;
@@ -32,6 +32,7 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 	const ATTR_TRMZ_NMBR = "terms.0._number";
 	const ATTR_TRMZ_EXP = "terms.0.expression";
 	const ATTR_TRMZ_SMP = "terms.0.simplify";
+	const ATTR_TRMZ_SMP_FRM = "terms.0.simplifiedFormula";
 	const ATTR_TRMZ_FLV = "terms.0.options.flavor";
 	const ATTR_TRMZ_CLS = "terms.0.constructor.name";
 
@@ -69,7 +70,8 @@ const _HEAD = `Macro.bareCriticals(${_VERSION})`;
 			} else {
 			//	Match <rolls> formula to only include die expression
 				flvr = foundry.utils.getProperty(r, ATTR_TRMZ_FLV) || "Roll";
-				fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP) 
+				fltrd = foundry.utils.getProperty(r, ATTR_TRMZ_SMP_FRM)
+					|| foundry.utils.getProperty(r, ATTR_TRMZ_SMP) 
 					|| foundry.utils.getProperty(r, ATTR_TRMZ_EXP);
 				if (!fltrd.includes("d")) {
 				//	This is not a "dice" expression, clear it
